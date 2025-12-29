@@ -1,592 +1,435 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PetLife - ペット情報・飼い方ガイド</title>
+    <link rel="icon" href="favicon.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <style>
         :root {
             --primary-color: #10b981;
             --secondary-color: #f59e0b;
-            --accent-color: #fb923c;
             --brown-color: #78350f;
         }
-        
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', 'Hiragino Kaku Gothic ProN', sans-serif;
             background-color: #fef3c7;
         }
-        
-        .navbar {
-            background-color: white;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+
+        /* カスタムリンクスタイル */
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: opacity 0.2s;
         }
-        
-        .navbar-brand {
-            font-weight: bold;
-            color: var(--primary-color) !important;
-            font-size: 1.5rem;
+
+        a:hover {
+            opacity: 0.8;
+            color: inherit;
         }
-        
-        .nav-link {
-            color: var(--brown-color) !important;
-            font-weight: 500;
-            margin: 0 10px;
-        }
-        
-        .nav-link:hover {
-            color: var(--primary-color) !important;
-        }
-        
-        .hero-section {
-            background: linear-gradient(135deg, #dcfce7 0%, #fed7aa 100%);
-            padding: 80px 0;
-            border-radius: 0 0 50px 50px;
-            margin-bottom: 50px;
-        }
-        
+
+        /* ヒーローセクションの浮遊アニメーション */
         .hero-image {
-            width: 100%;
-            max-width: 500px;
             animation: float 3s ease-in-out infinite;
         }
-        
+
         @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
         }
-        
-        .pet-card {
-            background: white;
-            border-radius: 30px;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            transition: all 0.3s ease;
-            height: 100%;
-            border: 3px solid transparent;
+
+        /* Bootstrapで再現しきれない複雑なグラデーション/装飾用 */
+        .bg-hero-gradient {
+            background: linear-gradient(135deg, #dcfce7 0%, #fed7aa 100%);
         }
-        
-        .pet-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-            border-color: var(--primary-color);
-        }
-        
-        .pet-icon {
-            width: 100px;
-            height: 100px;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-            margin: 0 auto 20px;
-            color: white;
-        }
-        
-        .category-badge {
-            background: var(--secondary-color);
-            color: white;
-            padding: 8px 20px;
-            border-radius: 50px;
-            font-weight: bold;
-            display: inline-block;
-            margin-bottom: 15px;
-        }
-        
-        .feature-card {
-            background: white;
-            border-radius: 25px;
-            padding: 40px;
-            text-align: center;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-            height: 100%;
-        }
-        
-        .feature-icon {
-            width: 80px;
-            height: 80px;
-            background: rgba(16, 185, 129, 0.1);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.5rem;
-            color: var(--primary-color);
-            margin: 0 auto 20px;
-        }
-        
+
         .btn-primary-custom {
             background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
             border: none;
-            color: white;
-            padding: 15px 40px;
-            border-radius: 50px;
-            font-weight: bold;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
         }
-        
-        .btn-primary-custom:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+
+        .pet-icon-gradient {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
         }
-        
-        .section-title {
-            position: relative;
-            display: inline-block;
-            margin-bottom: 40px;
+
+        /* ホバー時のカード浮き上がり */
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
-        
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 0;
-            width: 60%;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-            border-radius: 2px;
+
+        .hover-lift:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 1rem 3rem rgba(0, 0, 0, .175) !important;
         }
-        
-        footer {
-            background-color: var(--brown-color);
-            color: white;
-            padding: 40px 0;
-            margin-top: 80px;
-            border-radius: 50px 50px 0 0;
-        }
-        
-        .stats-box {
-            background: white;
-            border-radius: 20px;
-            padding: 30px;
-            text-align: center;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-        }
-        
-        .stats-number {
-            font-size: 2.5rem;
-            font-weight: bold;
-            color: var(--primary-color);
+
+        /* 見出しの下線を文字全体（親要素の幅）に広げる設定 */
+        .section-title-underline {
+            border-bottom: 4px solid;
+            /* Bootstrapの border-image-source はCSSで指定 */
+            border-image: linear-gradient(90deg, var(--primary-color), var(--secondary-color)) 1;
+            padding-bottom: 10px;
         }
     </style>
 </head>
+
 <body>
     <!-- ナビゲーションバー -->
-    <nav class="navbar navbar-expand-lg sticky-top">
+    <nav class="navbar navbar-expand-lg sticky-top bg-white shadow-sm py-3">
         <div class="container">
-            <a class="navbar-brand" href="#">
+            <a class="navbar-brand fw-bold fs-4" href="index.html" style="color: var(--primary-color);">
                 <i class="bi bi-heart-fill text-danger"></i> PetLife
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link active" href="#">ホーム</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">ペット図鑑</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">飼い方ガイド</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Q&A</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">飼育記録</a>
-                    </li>
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 fw-medium">
+                    <li class="nav-item"><a class="nav-link px-3" href="index.html">ホーム</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="pet-guide-list.html">ペット図鑑</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="pet-care-guide.html">飼い方ガイド</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="pet-guide-qa.html">Q&A</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="pet-guide-record.html">飼育記録</a></li>
                 </ul>
-                <button class="btn btn-outline-success ms-3 rounded-pill fw-bold">
-                    <i class="bi bi-person-circle"></i> ログイン
-                </button>
+                <a href="login.html" class="btn btn-outline-success rounded-pill px-4 fw-bold ms-lg-3">
+                    <i class="bi bi-person-circle me-1"></i> ログイン
+                </a>
             </div>
         </div>
     </nav>
 
-    <!-- ヒーローセクション -->
-    <div class="hero-section">
-        <div class="container">
+    <header class="hero-section bg-hero-gradient pt-5 pb-5 mb-5" style="border-radius: 0 0 50px 50px;">
+        <div class="container py-lg-5">
             <div class="row align-items-center">
-                <div class="col-lg-6 mb-4 mb-lg-0">
+                <div class="col-lg-6 mb-5 mb-lg-0 text-center text-lg-start">
                     <h1 class="display-3 fw-bold mb-4" style="color: var(--brown-color);">
-                        あなたにぴったりの<br>
-                        ペットを見つけよう
+                        あなたにぴったりの<br>ペットを見つけよう
                     </h1>
-                    <p class="lead mb-4" style="color: #78350f;">
+                    <p class="lead mb-5 opacity-75 fw-medium">
                         ペットとの幸せな暮らしをサポートする情報サイト。<br>
                         飼い方、健康管理、しつけまで詳しく解説！
                     </p>
-                    <div class="d-flex gap-3">
-                        <button class="btn btn-primary-custom">
-                            <i class="bi bi-search"></i> ペットを探す
-                        </button>
-                        <button class="btn btn-outline-dark rounded-pill px-4 py-3 fw-bold">
-                            <i class="bi bi-book"></i> 飼い方を学ぶ
-                        </button>
+                    <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+                        <a href="pet-guide-list.html"
+                            class="btn btn-primary-custom text-white rounded-pill px-5 py-3 fw-bold shadow">
+                            <i class="bi bi-search me-2"></i> ペットを探す
+                        </a>
+                        <a href="pet-care-guide.html" class="btn btn-outline-dark rounded-pill px-5 py-3 fw-bold">
+                            <i class="bi bi-book me-2"></i> 飼い方を学ぶ
+                        </a>
                     </div>
                 </div>
                 <div class="col-lg-6 text-center">
-                    <img src="https://placehold.co/500x400/10b981/ffffff?text=Happy+Pets" class="hero-image" alt="ペットイラスト">
+                    <img src="https://placehold.co/500x400/10b981/ffffff?text=Happy+Pets"
+                        class="hero-image img-fluid rounded" alt="ペットイラスト">
                 </div>
             </div>
         </div>
-    </div>
+    </header>
 
-    <div class="container">
-        <!-- 統計情報 -->
-        <div class="row g-4 mb-5">
-            <div class="col-md-3">
-                <div class="stats-box">
-                    <div class="stats-number">500+</div>
-                    <p class="text-muted mb-0">掲載ペット種類</p>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="stats-box">
-                    <div class="stats-number">10,000+</div>
-                    <p class="text-muted mb-0">飼育記録</p>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="stats-box">
-                    <div class="stats-number">3,000+</div>
-                    <p class="text-muted mb-0">Q&A投稿</p>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="stats-box">
-                    <div class="stats-number">50,000+</div>
-                    <p class="text-muted mb-0">ユーザー数</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- 人気のペット -->
-        <section class="mb-5">
-            <h2 class="text-center fw-bold section-title" style="color: var(--brown-color);">
-                <i class="bi bi-star-fill text-warning"></i> 人気のペット
-            </h2>
-            <p class="text-center text-muted mb-5">多くの方に選ばれているペットたち</p>
-
-            <div class="row g-4">
-                <div class="col-md-4">
-                    <div class="pet-card">
-                        <div class="pet-icon">
-                            <i class="bi bi-emoji-smile"></i>
-                        </div>
-                        <div class="text-center">
-                            <span class="category-badge">犬</span>
-                            <h4 class="fw-bold mb-3">柴犬</h4>
-                            <p class="text-muted mb-4">
-                                日本原産の愛らしい犬種。忠実で賢く、家族思いの性格が魅力です。
-                            </p>
-                            <div class="d-flex justify-content-around mb-3">
-                                <div>
-                                    <small class="text-muted d-block">飼いやすさ</small>
-                                    <div class="text-warning">★★★★☆</div>
-                                </div>
-                                <div>
-                                    <small class="text-muted d-block">人気度</small>
-                                    <div class="text-warning">★★★★★</div>
-                                </div>
-                            </div>
-                            <button class="btn btn-outline-success rounded-pill w-100">
-                                詳細を見る <i class="bi bi-arrow-right"></i>
-                            </button>
-                        </div>
+    <main class="container">
+        <section class="py-5 mb-5 bg-white rounded-5 shadow-sm">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-4 text-center text-lg-start mb-5 mb-lg-0">
+                        <h3 class="fw-bold mb-3" style="color: var(--brown-color);">
+                            数字で見る<br class="d-none d-lg-block">PetLifeの輪
+                        </h3>
+                        <p class="text-muted small">
+                            たくさんの飼い主様とペットたちに支えられ、毎日新しい発見と記録が生まれています。
+                        </p>
+                        <a href="register.html" class="btn btn-success rounded-pill px-4 fw-bold shadow-sm">
+                            コミュニティに参加する
+                        </a>
                     </div>
-                </div>
 
-                <div class="col-md-4">
-                    <div class="pet-card">
-                        <div class="pet-icon" style="background: linear-gradient(135deg, #f59e0b, #fb923c);">
-                            <i class="bi bi-emoji-heart-eyes"></i>
-                        </div>
-                        <div class="text-center">
-                            <span class="category-badge" style="background: #fb923c;">猫</span>
-                            <h4 class="fw-bold mb-3">アメリカンショートヘア</h4>
-                            <p class="text-muted mb-4">
-                                人懐っこく遊び好きな性格。初心者にもおすすめの猫種です。
-                            </p>
-                            <div class="d-flex justify-content-around mb-3">
-                                <div>
-                                    <small class="text-muted d-block">飼いやすさ</small>
-                                    <div class="text-warning">★★★★★</div>
-                                </div>
-                                <div>
-                                    <small class="text-muted d-block">人気度</small>
-                                    <div class="text-warning">★★★★★</div>
+                    <div class="col-lg-8">
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <div
+                                    class="d-flex align-items-center p-3 border-start border-4 border-success bg-light rounded-end-4">
+                                    <div class="flex-shrink-0 bg-white rounded-circle shadow-sm p-3 me-3">
+                                        <i class="bi bi-search text-success fs-3"></i>
+                                    </div>
+                                    <div>
+                                        <div class="h3 fw-bold mb-0">500<span class="small fs-6 ms-1">種+</span></div>
+                                        <div class="small text-muted">掲載ペット図鑑</div>
+                                    </div>
                                 </div>
                             </div>
-                            <button class="btn btn-outline-warning rounded-pill w-100">
-                                詳細を見る <i class="bi bi-arrow-right"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="pet-card">
-                        <div class="pet-icon" style="background: linear-gradient(135deg, #06b6d4, #3b82f6);">
-                            <i class="bi bi-droplet-fill"></i>
-                        </div>
-                        <div class="text-center">
-                            <span class="category-badge" style="background: #06b6d4;">小動物</span>
-                            <h4 class="fw-bold mb-3">ハムスター</h4>
-                            <p class="text-muted mb-4">
-                                小さくて可愛らしいペット。省スペースで飼育できるのが魅力。
-                            </p>
-                            <div class="d-flex justify-content-around mb-3">
-                                <div>
-                                    <small class="text-muted d-block">飼いやすさ</small>
-                                    <div class="text-warning">★★★★★</div>
-                                </div>
-                                <div>
-                                    <small class="text-muted d-block">人気度</small>
-                                    <div class="text-warning">★★★★☆</div>
+                            <div class="col-sm-6">
+                                <div
+                                    class="d-flex align-items-center p-3 border-start border-4 border-warning bg-light rounded-end-4">
+                                    <div class="flex-shrink-0 bg-white rounded-circle shadow-sm p-3 me-3">
+                                        <i class="bi bi-people text-warning fs-3"></i>
+                                    </div>
+                                    <div>
+                                        <div class="h3 fw-bold mb-0">5万<span class="small fs-6 ms-1">人+</span></div>
+                                        <div class="small text-muted">愛犬・愛猫家ユーザー</div>
+                                    </div>
                                 </div>
                             </div>
-                            <button class="btn btn-outline-info rounded-pill w-100">
-                                詳細を見る <i class="bi bi-arrow-right"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="pet-card">
-                        <div class="pet-icon" style="background: linear-gradient(135deg, #8b5cf6, #ec4899);">
-                            <i class="bi bi-feather"></i>
-                        </div>
-                        <div class="text-center">
-                            <span class="category-badge" style="background: #8b5cf6;">鳥類</span>
-                            <h4 class="fw-bold mb-3">セキセイインコ</h4>
-                            <p class="text-muted mb-4">
-                                おしゃべり好きで人懐っこい小鳥。カラフルな羽が美しい。
-                            </p>
-                            <div class="d-flex justify-content-around mb-3">
-                                <div>
-                                    <small class="text-muted d-block">飼いやすさ</small>
-                                    <div class="text-warning">★★★★☆</div>
-                                </div>
-                                <div>
-                                    <small class="text-muted d-block">人気度</small>
-                                    <div class="text-warning">★★★★☆</div>
+                            <div class="col-sm-6">
+                                <div
+                                    class="d-flex align-items-center p-3 border-start border-4 border-info bg-light rounded-end-4">
+                                    <div class="flex-shrink-0 bg-white rounded-circle shadow-sm p-3 me-3">
+                                        <i class="bi bi-journal-check text-info fs-3"></i>
+                                    </div>
+                                    <div>
+                                        <div class="h3 fw-bold mb-0">1万<span class="small fs-6 ms-1">件+</span></div>
+                                        <div class="small text-muted">日々の飼育記録</div>
+                                    </div>
                                 </div>
                             </div>
-                            <button class="btn rounded-pill w-100" style="border: 2px solid #8b5cf6; color: #8b5cf6;">
-                                詳細を見る <i class="bi bi-arrow-right"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="pet-card">
-                        <div class="pet-icon" style="background: linear-gradient(135deg, #14b8a6, #10b981);">
-                            <i class="bi bi-water"></i>
-                        </div>
-                        <div class="text-center">
-                            <span class="category-badge" style="background: #14b8a6;">爬虫類</span>
-                            <h4 class="fw-bold mb-3">ヒョウモントカゲモドキ</h4>
-                            <p class="text-muted mb-4">
-                                飼育しやすい爬虫類として人気。穏やかな性格で可愛らしい。
-                            </p>
-                            <div class="d-flex justify-content-around mb-3">
-                                <div>
-                                    <small class="text-muted d-block">飼いやすさ</small>
-                                    <div class="text-warning">★★★★☆</div>
-                                </div>
-                                <div>
-                                    <small class="text-muted d-block">人気度</small>
-                                    <div class="text-warning">★★★☆☆</div>
+                            <div class="col-sm-6">
+                                <div
+                                    class="d-flex align-items-center p-3 border-start border-4 border-danger bg-light rounded-end-4">
+                                    <div class="flex-shrink-0 bg-white rounded-circle shadow-sm p-3 me-3">
+                                        <i class="bi bi-chat-heart text-danger fs-3"></i>
+                                    </div>
+                                    <div>
+                                        <div class="h3 fw-bold mb-0">3千<span class="small fs-6 ms-1">件+</span></div>
+                                        <div class="small text-muted">お悩み解決Q&A</div>
+                                    </div>
                                 </div>
                             </div>
-                            <button class="btn rounded-pill w-100" style="border: 2px solid #14b8a6; color: #14b8a6;">
-                                詳細を見る <i class="bi bi-arrow-right"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="pet-card">
-                        <div class="pet-icon" style="background: linear-gradient(135deg, #3b82f6, #06b6d4);">
-                            <i class="bi bi-diagram-3-fill"></i>
-                        </div>
-                        <div class="text-center">
-                            <span class="category-badge" style="background: #3b82f6;">魚類</span>
-                            <h4 class="fw-bold mb-3">金魚</h4>
-                            <p class="text-muted mb-4">
-                                日本の伝統的な観賞魚。優雅な泳ぎと美しい姿が魅力的。
-                            </p>
-                            <div class="d-flex justify-content-around mb-3">
-                                <div>
-                                    <small class="text-muted d-block">飼いやすさ</small>
-                                    <div class="text-warning">★★★★☆</div>
-                                </div>
-                                <div>
-                                    <small class="text-muted d-block">人気度</small>
-                                    <div class="text-warning">★★★★☆</div>
-                                </div>
-                            </div>
-                            <button class="btn btn-outline-primary rounded-pill w-100">
-                                詳細を見る <i class="bi bi-arrow-right"></i>
-                            </button>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- サービス特徴 -->
-        <section class="mb-5">
-            <h2 class="text-center fw-bold section-title" style="color: var(--brown-color);">
-                <i class="bi bi-check-circle-fill text-success"></i> PetLifeの特徴
-            </h2>
-            <p class="text-center text-muted mb-5">ペットライフを全力でサポート</p>
+        <section class="mb-5 pb-5">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold d-inline-block section-title-underline pb-2" style="color: var(--brown-color);">
+                    <i class="bi bi-star-fill text-warning me-2"></i>人気のペット
+                </h2>
+                <p class="text-muted mt-3">多くの方に選ばれているペットたち</p>
+            </div>
 
             <div class="row g-4">
                 <div class="col-md-4">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-book"></i>
+                    <a href="pet-guide-detail.html"
+                        class="card border-0 rounded-5 shadow-sm hover-lift h-100 overflow-hidden">
+                        <div class="card-body p-4 text-center">
+                            <div class="pet-icon-gradient rounded-circle d-flex align-items-center justify-content-center mx-auto mb-4 text-white"
+                                style="width: 80px; height: 80px;">
+                                <i class="bi bi-emoji-smile fs-1"></i>
+                            </div>
+                            <span class="badge rounded-pill px-3 py-2 mb-3"
+                                style="background-color: var(--secondary-color);">犬</span>
+                            <h4 class="fw-bold mb-3">柴犬</h4>
+                            <p class="text-muted small mb-4">日本原産の愛らしい犬種。忠実で賢く、家族思いの性格が魅力です。</p>
+                            <div class="d-flex justify-content-center gap-4 mb-4 small">
+                                <div>
+                                    <div class="text-muted">飼いやすさ</div>
+                                    <div class="text-warning">★★★★☆</div>
+                                </div>
+                                <div>
+                                    <div class="text-muted">人気度</div>
+                                    <div class="text-warning">★★★★★</div>
+                                </div>
+                            </div>
+                            <div class="btn btn-outline-success rounded-pill w-100 fw-bold">詳細を見る</div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="pet-guide-detail.html?s=アメリカンショートヘア"
+                        class="card border-0 rounded-5 shadow-sm hover-lift h-100 overflow-hidden">
+                        <div class="card-body p-4 text-center">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-4 text-white"
+                                style="width: 80px; height: 80px; background: linear-gradient(135deg, #f59e0b, #fb923c);">
+                                <i class="bi bi-emoji-heart-eyes fs-1"></i>
+                            </div>
+                            <span class="badge rounded-pill px-3 py-2 mb-3" style="background-color: #fb923c;">猫</span>
+                            <h4 class="fw-bold mb-3">アメリカンショートヘア</h4>
+                            <p class="text-muted small mb-4">人懐っこく遊び好きな性格。初心者にもおすすめの猫種です。</p>
+                            <div class="d-flex justify-content-center gap-4 mb-4 small">
+                                <div>
+                                    <div class="text-muted">飼いやすさ</div>
+                                    <div class="text-warning">★★★★★</div>
+                                </div>
+                                <div>
+                                    <div class="text-muted">人気度</div>
+                                    <div class="text-warning">★★★★★</div>
+                                </div>
+                            </div>
+                            <div class="btn btn-outline-warning rounded-pill w-100 fw-bold">詳細を見る</div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="pet-guide-detail.html?s=ハムスター"
+                        class="card border-0 rounded-5 shadow-sm hover-lift h-100 overflow-hidden">
+                        <div class="card-body p-4 text-center">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-4 text-white"
+                                style="width: 80px; height: 80px; background: linear-gradient(135deg, #06b6d4, #3b82f6);">
+                                <i class="bi bi-droplet-fill fs-1"></i>
+                            </div>
+                            <span class="badge rounded-pill px-3 py-2 mb-3"
+                                style="background-color: #06b6d4;">小動物</span>
+                            <h4 class="fw-bold mb-3">ハムスター</h4>
+                            <p class="text-muted small mb-4">小さくて可愛らしいペット。省スペースで飼育できるのが魅力。</p>
+                            <div class="d-flex justify-content-center gap-4 mb-4 small">
+                                <div>
+                                    <div class="text-muted">飼いやすさ</div>
+                                    <div class="text-warning">★★★★★</div>
+                                </div>
+                                <div>
+                                    <div class="text-muted">人気度</div>
+                                    <div class="text-warning">★★★★☆</div>
+                                </div>
+                            </div>
+                            <div class="btn btn-outline-info rounded-pill w-100 fw-bold">詳細を見る</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <a href="pet-guide-list.html" class="btn btn-outline-dark rounded-pill px-5 py-2 fw-bold">すべてのペットを見る</a>
+            </div>
+        </section>
+
+        <section class="mb-5 pb-5">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold d-inline-block section-title-underline pb-2" style="color: var(--brown-color);">
+                    <i class="bi bi-check-circle-fill text-success me-2"></i>PetLifeの特徴
+                </h2>
+                <p class="text-muted mt-3">ペットライフを全力でサポート</p>
+            </div>
+
+            <div class="row g-4 text-center">
+                <div class="col-md-4">
+                    <a href="pet-care-guide.html" class="d-block p-5 bg-white rounded-5 shadow-sm hover-lift h-100">
+                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center mx-auto mb-4 text-success"
+                            style="width: 80px; height: 80px;">
+                            <i class="bi bi-book fs-2"></i>
                         </div>
                         <h4 class="fw-bold mb-3">詳しい飼育ガイド</h4>
-                        <p class="text-muted">
-                            初心者にもわかりやすい飼育方法や健康管理の情報を豊富に掲載しています。
-                        </p>
-                    </div>
+                        <p class="text-muted mb-0">初心者にもわかりやすい飼育方法や健康管理の情報を豊富に掲載しています。</p>
+                    </a>
                 </div>
                 <div class="col-md-4">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-chat-dots"></i>
+                    <a href="pet-guide-qa.html" class="d-block p-5 bg-white rounded-5 shadow-sm hover-lift h-100">
+                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center mx-auto mb-4 text-success"
+                            style="width: 80px; height: 80px;">
+                            <i class="bi bi-chat-dots fs-2"></i>
                         </div>
                         <h4 class="fw-bold mb-3">Q&Aコミュニティ</h4>
-                        <p class="text-muted">
-                            経験豊富な飼い主さんたちがあなたの疑問に答えてくれます。
-                        </p>
-                    </div>
+                        <p class="text-muted mb-0">経験豊富な飼い主さんたちがあなたの疑問に答えてくれます。</p>
+                    </a>
                 </div>
                 <div class="col-md-4">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-journal-text"></i>
+                    <a href="pet-guide-record.html" class="d-block p-5 bg-white rounded-5 shadow-sm hover-lift h-100">
+                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center mx-auto mb-4 text-success"
+                            style="width: 80px; height: 80px;">
+                            <i class="bi bi-journal-text fs-2"></i>
                         </div>
                         <h4 class="fw-bold mb-3">飼育記録管理</h4>
-                        <p class="text-muted">
-                            ペットの成長や健康状態を記録して、大切な思い出を残せます。
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- カテゴリから探す -->
-        <section class="mb-5">
-            <h2 class="text-center fw-bold section-title" style="color: var(--brown-color);">
-                <i class="bi bi-grid-3x3-gap-fill"></i> カテゴリから探す
-            </h2>
-            <p class="text-center text-muted mb-5">好みのペットカテゴリを選択</p>
-
-            <div class="row g-3">
-                <div class="col-6 col-md-3">
-                    <a href="#" class="text-decoration-none">
-                        <div class="feature-card">
-                            <div class="feature-icon" style="background: rgba(251, 146, 60, 0.1); color: var(--secondary-color);">
-                                <i class="bi bi-heart-fill"></i>
-                            </div>
-                            <h5 class="fw-bold" style="color: var(--brown-color);">犬</h5>
-                            <small class="text-muted">120種類</small>
-                        </div>
-                    </a>
-                </div>
-                <div class="col-6 col-md-3">
-                    <a href="#" class="text-decoration-none">
-                        <div class="feature-card">
-                            <div class="feature-icon" style="background: rgba(251, 146, 60, 0.1); color: #fb923c;">
-                                <i class="bi bi-balloon-heart"></i>
-                            </div>
-                            <h5 class="fw-bold" style="color: var(--brown-color);">猫</h5>
-                            <small class="text-muted">80種類</small>
-                        </div>
-                    </a>
-                </div>
-                <div class="col-6 col-md-3">
-                    <a href="#" class="text-decoration-none">
-                        <div class="feature-card">
-                            <div class="feature-icon" style="background: rgba(6, 182, 212, 0.1); color: #06b6d4;">
-                                <i class="bi bi-brightness-alt-high"></i>
-                            </div>
-                            <h5 class="fw-bold" style="color: var(--brown-color);">小動物</h5>
-                            <small class="text-muted">45種類</small>
-                        </div>
-                    </a>
-                </div>
-                <div class="col-6 col-md-3">
-                    <a href="#" class="text-decoration-none">
-                        <div class="feature-card">
-                            <div class="feature-icon" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">
-                                <i class="bi bi-cloud"></i>
-                            </div>
-                            <h5 class="fw-bold" style="color: var(--brown-color);">鳥類</h5>
-                            <small class="text-muted">35種類</small>
-                        </div>
+                        <p class="text-muted mb-0">ペットの成長や健康状態を記録して、大切な思い出を残せます。</p>
                     </a>
                 </div>
             </div>
         </section>
-    </div>
 
-    <!-- フッター -->
-    <footer>
-        <div class="container">
+        <section class="mb-5 pb-5">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold d-inline-block section-title-underline pb-2" style="color: var(--brown-color);">
+                    <i class="bi bi-grid-3x3-gap-fill me-2"></i>カテゴリから探す
+                </h2>
+                <p class="text-muted mt-3">好みのペットカテゴリを選択</p>
+            </div>
+            <div class="row g-3 text-center">
+                <div class="col-6 col-md-3">
+                    <a href="pet-guide-list.html?category=dog"
+                        class="d-block p-4 bg-white rounded-4 shadow-sm hover-lift">
+                        <div class="fs-1 mb-2 text-warning"><i class="bi bi-heart-fill"></i></div>
+                        <h5 class="fw-bold">犬</h5>
+                        <div class="small text-muted">120種類</div>
+                    </a>
+                </div>
+                <div class="col-6 col-md-3">
+                    <a href="pet-guide-list.html?category=cat"
+                        class="d-block p-4 bg-white rounded-4 shadow-sm hover-lift">
+                        <div class="fs-1 mb-2 text-orange" style="color:#fb923c;"><i class="bi bi-balloon-heart"></i>
+                        </div>
+                        <h5 class="fw-bold">猫</h5>
+                        <div class="small text-muted">80種類</div>
+                    </a>
+                </div>
+                <div class="col-6 col-md-3">
+                    <a href="pet-guide-list.html?category=small-animal"
+                        class="d-block p-4 bg-white rounded-4 shadow-sm hover-lift">
+                        <div class="fs-1 mb-2 text-info"><i class="bi bi-brightness-alt-high"></i></div>
+                        <h5 class="fw-bold">小動物</h5>
+                        <div class="small text-muted">45種類</div>
+                    </a>
+                </div>
+                <div class="col-6 col-md-3">
+                    <a href="pet-guide-list.html?category=bird"
+                        class="d-block p-4 bg-white rounded-4 shadow-sm hover-lift">
+                        <div class="fs-1 mb-2 text-primary" style="color: #8b5cf6;"><i class="bi bi-cloud"></i></div>
+                        <h5 class="fw-bold">鳥類</h5>
+                        <div class="small text-muted">35種類</div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white pt-5 pb-4"
+        style="border-radius: 50px 50px 0 0; background-color: var(--brown-color) !important;">
+        <div class="container text-center text-md-start">
             <div class="row">
                 <div class="col-md-4 mb-4">
-                    <h5 class="fw-bold mb-3">
-                        <i class="bi bi-heart-fill text-danger"></i> PetLife
-                    </h5>
-                    <p>ペットとの幸せな暮らしを応援する情報サイト</p>
+                    <h5 class="fw-bold mb-4"><i class="bi bi-heart-fill text-danger me-2"></i>PetLife</h5>
+                    <p class="small opacity-75">ペットとの幸せな暮らしを応援する情報サイト。正しい知識と愛情で、最高のパートナーシップを。</p>
                 </div>
                 <div class="col-md-2 mb-4">
-                    <h6 class="fw-bold mb-3">サイト情報</h6>
-                    <ul class="list-unstyled">
-                        <li><a href="#" class="text-white text-decoration-none">About</a></li>
-                        <li><a href="#" class="text-white text-decoration-none">利用規約</a></li>
-                        <li><a href="#" class="text-white text-decoration-none">プライバシー</a></li>
+                    <h6 class="fw-bold mb-4">サイト情報</h6>
+                    <ul class="list-unstyled small opacity-75 lh-lg">
+                        <li><a href="">About</a></li>
+                        <li><a href="">利用規約</a></li>
+                        <li><a href="privacy.html">プライバシー</a></li>
                     </ul>
                 </div>
                 <div class="col-md-2 mb-4">
-                    <h6 class="fw-bold mb-3">サポート</h6>
-                    <ul class="list-unstyled">
-                        <li><a href="#" class="text-white text-decoration-none">ヘルプ</a></li>
-                        <li><a href="#" class="text-white text-decoration-none">お問い合わせ</a></li>
-                        <li><a href="#" class="text-white text-decoration-none">FAQ</a></li>
+                    <h6 class="fw-bold mb-4">サポート</h6>
+                    <ul class="list-unstyled small opacity-75 lh-lg">
+                        <li><a href="">ヘルプ</a></li>
+                        <li><a href="">お問い合わせ</a></li>
+                        <li><a href="">FAQ</a></li>
                     </ul>
                 </div>
-                <div class="col-md-4 mb-4">
-                    <h6 class="fw-bold mb-3">フォローする</h6>
-                    <div class="d-flex gap-3">
-                        <a href="#" class="text-white fs-4"><i class="bi bi-twitter"></i></a>
-                        <a href="#" class="text-white fs-4"><i class="bi bi-instagram"></i></a>
-                        <a href="#" class="text-white fs-4"><i class="bi bi-youtube"></i></a>
-                        <a href="#" class="text-white fs-4"><i class="bi bi-facebook"></i></a>
+                <div class="col-md-4 mb-4 text-center text-md-end">
+                    <h6 class="fw-bold mb-4">フォローする</h6>
+                    <div class="d-flex justify-content-center justify-content-md-end gap-3">
+                        <a href="#" class="fs-3"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="fs-3"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="fs-3"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="fs-3"><i class="bi bi-facebook"></i></a>
                     </div>
                 </div>
             </div>
-            <hr class="border-light">
-            <p class="text-center mb-0">&copy; 2024 PetLife. All rights reserved.</p>
+            <hr class="my-4 opacity-25">
+            <div class="text-center small opacity-50">
+                &copy; 2024 PetLife. All rights reserved.
+            </div>
         </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>
