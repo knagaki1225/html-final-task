@@ -1,0 +1,527 @@
+/* ===================================
+   PetLife 共通カスタムCSS
+   ================================== */
+
+/* カスタムカラー変数 */
+:root {
+    --primary-color: #10b981;
+    --secondary-color: #f59e0b;
+    --brown-color: #78350f;
+}
+
+/* フォント設定 */
+body {
+    font-family: 'Segoe UI', 'Hiragino Kaku Gothic ProN', sans-serif;
+}
+
+/* ===================================
+   アニメーション
+   ================================== */
+
+/* ヒーローセクションの浮遊アニメーション */
+.hero-image {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* ===================================
+   グラデーション
+   ================================== */
+
+/* 背景グラデーション（ヒーローセクション等） */
+.bg-gradient {
+    background: linear-gradient(135deg, #dcfce7 0%, #fed7aa 100%);
+}
+
+/* グラデーションボタン */
+.btn-gradient {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border: none;
+}
+
+/* ペットアイコングラデーション */
+.pet-icon-gradient {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+.cat-icon-gradient {
+    background: linear-gradient(135deg, #f59e0b, #fb923c);
+}
+
+.small-animal-icon-gradient {
+    background: linear-gradient(135deg, #06b6d4, #3b82f6);
+}
+
+/* ===================================
+   ホバーエフェクト
+   ================================== */
+
+/* カード浮き上がり */
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, .175) !important;
+}
+
+/* ===================================
+   装飾
+   ================================== */
+
+/* 見出しの下線グラデーション */
+.section-title-underline {
+    border-bottom: 4px solid;
+    border-image: linear-gradient(90deg, var(--primary-color), var(--secondary-color)) 1;
+    padding-bottom: 10px;
+}
+
+/* ===================================
+   カスタムカラークラス
+   ================================== */
+
+.text-brown {
+    color: var(--brown-color);
+}
+
+.bg-brown {
+    background-color: var(--brown-color) !important;
+}
+
+.text-orange {
+    color: #fb923c;
+}
+
+.bg-orange {
+    background-color: #fb923c;
+}
+
+.text-purple {
+    color: #8b5cf6;
+}
+
+/* ===================================
+   カスタム角丸
+   ================================== */
+
+.rounded-bottom-5 {
+    border-radius: 0 0 50px 50px;
+}
+
+.rounded-top-5 {
+    border-radius: 50px 50px 0 0;
+}
+
+/* ===================================
+   飼い方ガイドページ専用スタイル
+   ================================== */
+
+/* カテゴリーカード */
+.category-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 3px solid transparent;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+    border-color: var(--primary-color);
+}
+
+.category-icon {
+    width: 60px;
+    height: 60px;
+}
+
+/* ガイドカード */
+.guide-card {
+    transition: all 0.3s ease;
+}
+
+.guide-card:hover {
+    transform: translateX(10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12) !important;
+}
+
+.guide-icon {
+    width: 50px;
+    height: 50px;
+}
+
+/* アコーディオンカスタム */
+.accordion-custom .accordion-button:not(.collapsed) {
+    background: linear-gradient(135deg, #dcfce7, #fed7aa);
+    color: var(--brown-color);
+    box-shadow: none;
+}
+
+.accordion-custom .accordion-button::after {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%2378350f'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+}
+
+/* ステップカード */
+.step-card {
+    padding-left: 80px;
+}
+
+.step-number {
+    left: 20px;
+    top: 20px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+/* ヒント・警告ボックス */
+.tip-box {
+    background: linear-gradient(135deg, #dcfce7, #fed7aa);
+    border-left: 5px solid var(--primary-color);
+}
+
+.warning-box {
+    border-left: 5px solid var(--secondary-color);
+}
+
+/* チェックリスト */
+.checklist {
+    list-style: none;
+    padding: 0;
+}
+
+.checklist li {
+    padding: 12px 0;
+    padding-left: 35px;
+    position: relative;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.checklist li:last-child {
+    border-bottom: none;
+}
+
+.checklist li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 25px;
+    height: 25px;
+    background: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* 検索ボックス */
+.search-box input:focus {
+    outline: none;
+}
+
+/* タグバッジ */
+.tag-badge {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--primary-color);
+    padding: 6px 15px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+    margin: 5px;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+    .step-card {
+        padding-left: 20px;
+        padding-top: 80px;
+    }
+
+    .step-number {
+        left: 50%;
+        transform: translateX(-50%);
+        top: 15px;
+    }
+
+    .category-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+    .guide-icon {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* 追加のカスタムカラー */
+.bg-success-subtle {
+    background-color: rgba(16, 185, 129, 0.1);
+}
+
+.bg-orange-subtle {
+    background-color: rgba(251, 146, 60, 0.1);
+}
+
+.bg-purple-subtle {
+    background-color: rgba(139, 92, 246, 0.1);
+}
+
+.bg-danger-subtle {
+    background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* ナビゲーションのアクティブ状態 */
+.nav-link.active {
+    color: var(--primary-color) !important;
+}
+
+/* ===================================
+   ペット詳細ページ専用スタイル
+   ================================== */
+
+/* カルーセル画像 */
+.carousel-image {
+    height: 450px;
+    object-fit: cover;
+}
+
+/* ペットヘッダー */
+.pet-header {
+    margin-top: -80px;
+    position: relative;
+    z-index: 1;
+}
+
+/* サイドバーのスティッキー固定 */
+.sidebar-sticky {
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 991px) {
+    .pet-header {
+        margin-top: 0;
+    }
+    
+    .sidebar-sticky {
+        position: static;
+    }
+}
+
+/* ===================================
+   飼育記録投稿ページ専用スタイル
+   ================================== */
+
+/* 気分セレクター */
+.mood-option {
+    opacity: 0.3;
+    transition: all 0.3s ease;
+}
+
+.mood-option:hover,
+.mood-option.active {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+/* カテゴリラジオボタン */
+.category-label {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.category-label:hover {
+    border-color: var(--primary-color) !important;
+    background-color: rgba(16, 185, 129, 0.05) !important;
+}
+
+/* ファイルアップロードエリアのホバー */
+.file-upload-area:hover {
+    border-color: var(--primary-color) !important;
+    background-color: rgba(16, 185, 129, 0.05) !important;
+}
+
+/* ===================================
+   ペット図鑑一覧ページ専用スタイル
+   ================================== */
+
+/* フィルターサイドバー */
+.filter-sidebar {
+    position: sticky;
+    top: 20px;
+}
+
+/* フォームチェックのカスタマイズ */
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* ペットカード */
+.pet-card {
+    transition: all 0.3s ease;
+}
+
+.pet-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* カテゴリボタン */
+.category-btn {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.category-btn:hover {
+    background-color: var(--secondary-color) !important;
+    color: white !important;
+    border-color: var(--secondary-color) !important;
+}
+
+.category-btn.active {
+    background-color: var(--secondary-color) !important;
+    color: white !important;
+    border-color: var(--secondary-color) !important;
+}
+
+/* ソートボタン */
+.sort-btn {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sort-btn:hover {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+    border-color: var(--primary-color) !important;
+}
+
+.sort-btn.active {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+    border-color: var(--primary-color) !important;
+}
+
+/* ページネーションのホバー効果 */
+.page-link {
+    transition: transform 0.2s ease;
+}
+
+.page-link:hover:not(.disabled .page-link) {
+    transform: translateY(-2px);
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 991px) {
+    .filter-sidebar {
+        position: static;
+    }
+}
+
+/* ===================================
+   Q&Aページ専用スタイル
+   ================================== */
+
+/* カテゴリタブ */
+.category-tabs .nav-link {
+    color: var(--brown-color);
+    transition: all 0.3s ease;
+}
+
+.category-tabs .nav-link:hover {
+    background-color: rgba(16, 185, 129, 0.1);
+}
+
+.category-tabs .nav-link.active {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white !important;
+}
+
+/* ランキング番号 */
+.ranking-number {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+.ranking-gold {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b) !important;
+}
+
+.ranking-silver {
+    background: linear-gradient(135deg, #d1d5db, #9ca3af) !important;
+}
+
+.ranking-bronze {
+    background: linear-gradient(135deg, #d97706, #92400e) !important;
+}
+
+/* 参考になったボタンのトランジション */
+.helpful-btn {
+    transition: all 0.3s ease;
+}
+
+/* 紫色バッジ */
+.bg-purple {
+    background-color: #8b5cf6 !important;
+}
+
+/* 紫色テキスト */
+.text-purple {
+    color: #8b5cf6;
+}
+
+/* ===================================
+   飼育記録閲覧ページ専用スタイル
+   ================================== */
+
+/* 統計カードのホバー効果 */
+.stat-card {
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* フィルターボタン */
+.filter-btn {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) !important;
+    color: white !important;
+    border-color: transparent !important;
+}
+
+.filter-btn.active {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) !important;
+    color: white !important;
+    border-color: transparent !important;
+}
+
+/* テーブルのヘッダー角丸（最初と最後の要素） */
+.table-custom thead th:first-child {
+    border-radius: 15px 0 0 0;
+}
+
+.table-custom thead th:last-child {
+    border-radius: 0 15px 0 0;
+}

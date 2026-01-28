@@ -8,467 +8,14 @@
     <link rel="icon" href="favicon.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-    <style>
-        :root {
-            --primary-color: #10b981;
-            --secondary-color: #f59e0b;
-            --accent-color: #fb923c;
-            --brown-color: #78350f;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #fef3c7;
-        }
-
-        .navbar {
-            background-color: white;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        .navbar-brand {
-            font-weight: bold;
-            color: var(--primary-color) !important;
-            font-size: 1.5rem;
-        }
-
-        .nav-link {
-            color: var(--brown-color) !important;
-            font-weight: 500;
-            margin: 0 10px;
-        }
-
-        .nav-link:hover,
-        .nav-link.active {
-            color: var(--primary-color) !important;
-        }
-
-        .page-header {
-            background: linear-gradient(135deg, #dcfce7 0%, #fed7aa 100%);
-            padding: 60px 0;
-            border-radius: 0 0 50px 50px;
-            margin-bottom: 40px;
-        }
-
-        .form-container {
-            background: white;
-            border-radius: 30px;
-            padding: 40px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            margin-bottom: 30px;
-        }
-
-        .form-section {
-            margin-bottom: 35px;
-            padding-bottom: 35px;
-            border-bottom: 2px solid #f3f4f6;
-        }
-
-        .form-section:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-
-        .section-title {
-            color: var(--brown-color);
-            font-weight: 700;
-            font-size: 1.3rem;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .section-title i {
-            color: var(--primary-color);
-        }
-
-        .form-label {
-            font-weight: 600;
-            color: var(--brown-color);
-            margin-bottom: 8px;
-        }
-
-        .required-mark {
-            color: #ef4444;
-            margin-left: 3px;
-        }
-
-        .form-control,
-        .form-select {
-            border: 2px solid #e5e7eb;
-            border-radius: 15px;
-            padding: 12px 18px;
-            transition: all 0.3s ease;
-        }
-
-        .form-control:focus,
-        .form-select:focus {
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.15);
-        }
-
-        .form-control::placeholder {
-            color: #9ca3af;
-        }
-
-        textarea.form-control {
-            min-height: 120px;
-            resize: vertical;
-        }
-
-        .category-options {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px;
-        }
-
-        .category-option {
-            position: relative;
-        }
-
-        .category-option input[type="radio"] {
-            position: absolute;
-            opacity: 0;
-        }
-
-        .category-label {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            border: 2px solid #e5e7eb;
-            border-radius: 20px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            background: white;
-            text-align: center;
-        }
-
-        .category-label i {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-
-        .category-label:hover {
-            border-color: var(--primary-color);
-            background: rgba(16, 185, 129, 0.05);
-        }
-
-        .category-option input[type="radio"]:checked+.category-label {
-            border-color: var(--primary-color);
-            background: linear-gradient(135deg, #dcfce7, #fed7aa);
-            font-weight: 700;
-        }
-
-        .file-upload-area {
-            border: 2px dashed #e5e7eb;
-            border-radius: 20px;
-            padding: 40px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            background: #fafafa;
-        }
-
-        .file-upload-area:hover {
-            border-color: var(--primary-color);
-            background: rgba(16, 185, 129, 0.05);
-        }
-
-        .file-upload-area i {
-            font-size: 3rem;
-            color: var(--primary-color);
-            margin-bottom: 15px;
-        }
-
-        .upload-text {
-            color: var(--brown-color);
-            font-weight: 600;
-            margin-bottom: 5px;
-        }
-
-        .upload-hint {
-            color: #9ca3af;
-            font-size: 0.9rem;
-        }
-
-        .image-preview-container {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin-top: 20px;
-        }
-
-        .image-preview {
-            position: relative;
-            width: 120px;
-            height: 120px;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        .image-preview img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .image-preview .remove-btn {
-            position: absolute;
-            top: 5px;
-            right: 5px;
-            background: rgba(239, 68, 68, 0.9);
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 30px;
-            height: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .image-preview .remove-btn:hover {
-            background: #dc2626;
-        }
-
-        .date-input-group {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
-
-        .date-input-group input {
-            flex: 1;
-        }
-
-        .quick-date-btn {
-            padding: 10px 20px;
-            border: 2px solid var(--primary-color);
-            background: white;
-            color: var(--primary-color);
-            border-radius: 50px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            white-space: nowrap;
-        }
-
-        .quick-date-btn:hover {
-            background: var(--primary-color);
-            color: white;
-        }
-
-        .btn-submit {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            border: none;
-            color: white;
-            padding: 15px 50px;
-            border-radius: 50px;
-            font-weight: bold;
-            font-size: 1.2rem;
-            transition: all 0.3s ease;
-        }
-
-        .btn-submit:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
-        }
-
-        .btn-draft {
-            background: white;
-            border: 2px solid var(--primary-color);
-            color: var(--primary-color);
-            padding: 15px 50px;
-            border-radius: 50px;
-            font-weight: bold;
-            font-size: 1.2rem;
-            transition: all 0.3s ease;
-        }
-
-        .btn-draft:hover {
-            background: rgba(16, 185, 129, 0.1);
-        }
-
-        .help-text {
-            color: #6b7280;
-            font-size: 0.9rem;
-            margin-top: 5px;
-        }
-
-        .info-card {
-            background: linear-gradient(135deg, #dcfce7, #fed7aa);
-            border-radius: 20px;
-            padding: 25px;
-            margin-bottom: 30px;
-        }
-
-        .info-card-title {
-            font-weight: 700;
-            color: var(--brown-color);
-            margin-bottom: 15px;
-            font-size: 1.1rem;
-        }
-
-        .info-card ul {
-            margin-bottom: 0;
-            padding-left: 20px;
-        }
-
-        .info-card li {
-            color: var(--brown-color);
-            margin-bottom: 8px;
-        }
-
-        footer {
-            background-color: var(--brown-color);
-            color: white;
-            padding: 40px 0;
-            margin-top: 80px;
-            border-radius: 50px 50px 0 0;
-        }
-
-        /* Toast通知スタイル */
-        .toast-container {
-            position: fixed;
-            top: 80px;
-            right: 20px;
-            z-index: 9999;
-        }
-
-        .toast-custom {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            border: none;
-            min-width: 350px;
-        }
-
-        .toast-custom .toast-header {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            border-radius: 20px 20px 0 0;
-            border: none;
-            padding: 15px 20px;
-        }
-
-        .toast-custom .toast-body {
-            padding: 20px;
-            color: var(--brown-color);
-        }
-
-        .mood-selector {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-        }
-
-        .mood-option {
-            cursor: pointer;
-            font-size: 2.5rem;
-            opacity: 0.3;
-            transition: all 0.3s ease;
-        }
-
-        .mood-option:hover,
-        .mood-option.active {
-            opacity: 1;
-            transform: scale(1.2);
-        }
-
-        .tag-input-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            padding: 10px;
-            border: 2px solid #e5e7eb;
-            border-radius: 15px;
-            min-height: 50px;
-        }
-
-        .tag-item {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            padding: 6px 15px;
-            border-radius: 50px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-
-        .tag-item .remove-tag {
-            cursor: pointer;
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            width: 18px;
-            height: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.8rem;
-        }
-
-        .tag-item .remove-tag:hover {
-            background: rgba(255, 255, 255, 0.5);
-        }
-
-        .tag-input-field {
-            flex: 1;
-            border: none;
-            outline: none;
-            min-width: 100px;
-            padding: 5px;
-        }
-
-        .suggested-tags {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-top: 10px;
-        }
-
-        .suggested-tag {
-            background: white;
-            border: 2px solid #e5e7eb;
-            color: var(--brown-color);
-            padding: 5px 12px;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .suggested-tag:hover {
-            border-color: var(--primary-color);
-            background: rgba(16, 185, 129, 0.1);
-        }
-
-        /* カスタムリンクスタイル */
-        a {
-            text-decoration: none;
-            color: inherit;
-            transition: opacity 0.2s;
-        }
-
-        a:hover {
-            opacity: 0.8;
-            color: inherit;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="bg-warning-subtle">
     <!-- ナビゲーションバー -->
     <nav class="navbar navbar-expand-lg sticky-top bg-white shadow-sm py-3">
         <div class="container">
-            <a class="navbar-brand fw-bold fs-4" href="index.html" style="color: var(--primary-color);">
+            <a class="navbar-brand fw-bold fs-4 text-success" href="index.html">
                 <i class="bi bi-heart-fill text-danger"></i> PetLife
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -476,11 +23,11 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto mb-2 mb-lg-0 fw-medium">
-                    <li class="nav-item"><a class="nav-link px-3" href="index.html">ホーム</a></li>
-                    <li class="nav-item"><a class="nav-link px-3" href="pet-guide-list.html">ペット図鑑</a></li>
-                    <li class="nav-item"><a class="nav-link px-3" href="pet-care-guide.html">飼い方ガイド</a></li>
-                    <li class="nav-item"><a class="nav-link px-3" href="pet-guide-qa.html">Q&A</a></li>
-                    <li class="nav-item"><a class="nav-link px-3" href="pet-guide-record.html">飼育記録</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 text-brown" href="index.html">ホーム</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 text-brown" href="pet-guide-list.html">ペット図鑑</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 text-brown" href="pet-care-guide.html">飼い方ガイド</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 text-brown" href="pet-guide-qa.html">Q&A</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 text-brown active" href="pet-guide-record.html">飼育記録</a></li>
                 </ul>
                 <a href="login.html" class="btn btn-outline-success rounded-pill px-4 fw-bold ms-lg-3">
                     <i class="bi bi-person-circle me-1"></i> ログイン
@@ -490,13 +37,13 @@
     </nav>
 
     <!-- ページヘッダー -->
-    <div class="page-header">
+    <div class="page-header bg-gradient rounded-bottom-5 py-5 mb-5">
         <div class="container">
             <div class="text-center">
-                <h1 class="display-4 fw-bold mb-3" style="color: var(--brown-color);">
+                <h1 class="display-4 fw-bold mb-3 text-brown">
                     <i class="bi bi-pencil-square"></i> 飼育記録を投稿
                 </h1>
-                <p class="lead" style="color: var(--brown-color);">
+                <p class="lead text-brown">
                     今日のペットの様子を記録しましょう
                 </p>
             </div>
@@ -507,18 +54,18 @@
         <div class="row">
             <!-- フォーム -->
             <div class="col-lg-8">
-                <div class="form-container">
+                <div class="form-container bg-white rounded-5 shadow p-4 p-md-5 mb-4">
                     <form id="recordForm">
                         <!-- 基本情報 -->
-                        <div class="form-section">
-                            <h3 class="section-title">
-                                <i class="bi bi-info-circle-fill"></i>
+                        <div class="form-section mb-5 pb-4 border-bottom">
+                            <h3 class="section-title d-flex align-items-center gap-2 text-brown fw-bold fs-4 mb-4">
+                                <i class="bi bi-info-circle-fill text-success"></i>
                                 基本情報
                             </h3>
 
                             <div class="mb-4">
-                                <label class="form-label">ペットを選択<span class="required-mark">*</span></label>
-                                <select class="form-select" required>
+                                <label class="form-label fw-semibold text-brown">ペットを選択<span class="text-danger">*</span></label>
+                                <select class="form-select border-2 rounded-4 p-3" required>
                                     <option value="">選択してください</option>
                                     <option value="moca" selected>モカ（柴犬・♀）</option>
                                     <option value="maru">マル（アメリカンショートヘア・♂）</option>
@@ -527,60 +74,60 @@
                             </div>
 
                             <div class="mb-4">
-                                <label class="form-label">記録日時<span class="required-mark">*</span></label>
-                                <div class="date-input-group">
-                                    <input type="datetime-local" class="form-control" id="recordDate" required>
-                                    <button type="button" class="quick-date-btn" onclick="setToday()">
+                                <label class="form-label fw-semibold text-brown">記録日時<span class="text-danger">*</span></label>
+                                <div class="d-flex gap-2 align-items-center">
+                                    <input type="datetime-local" class="form-control border-2 rounded-4 p-3 flex-grow-1" id="recordDate" required>
+                                    <button type="button" class="btn btn-outline-success rounded-pill px-4 fw-semibold flex-shrink-0" onclick="setToday()">
                                         <i class="bi bi-calendar-check"></i> 今日
                                     </button>
                                 </div>
-                                <div class="help-text">
+                                <div class="text-muted small mt-2">
                                     <i class="bi bi-info-circle"></i> 記録した日時を入力してください
                                 </div>
                             </div>
 
                             <div class="mb-4">
-                                <label class="form-label">記録カテゴリ<span class="required-mark">*</span></label>
-                                <div class="category-options">
-                                    <div class="category-option">
-                                        <input type="radio" name="category" id="cat-checkup" value="checkup" required>
-                                        <label for="cat-checkup" class="category-label">
-                                            <i class="bi bi-hospital" style="color: #3b82f6;"></i>
+                                <label class="form-label fw-semibold text-brown">記録カテゴリ<span class="text-danger">*</span></label>
+                                <div class="category-options row g-3">
+                                    <div class="col-6 col-md-4">
+                                        <input type="radio" name="category" id="cat-checkup" value="checkup" class="d-none category-radio" required>
+                                        <label for="cat-checkup" class="category-label bg-white border border-2 rounded-4 p-3 d-flex flex-column align-items-center text-center w-100 h-100">
+                                            <i class="bi bi-hospital fs-1 text-primary mb-2"></i>
                                             <span>健康診断</span>
                                         </label>
                                     </div>
-                                    <div class="category-option">
-                                        <input type="radio" name="category" id="cat-vaccine" value="vaccine">
-                                        <label for="cat-vaccine" class="category-label">
-                                            <i class="bi bi-shield-check" style="color: #f59e0b;"></i>
+                                    <div class="col-6 col-md-4">
+                                        <input type="radio" name="category" id="cat-vaccine" value="vaccine" class="d-none category-radio">
+                                        <label for="cat-vaccine" class="category-label bg-white border border-2 rounded-4 p-3 d-flex flex-column align-items-center text-center w-100 h-100">
+                                            <i class="bi bi-shield-check fs-1 text-warning mb-2"></i>
                                             <span>ワクチン</span>
                                         </label>
                                     </div>
-                                    <div class="category-option">
-                                        <input type="radio" name="category" id="cat-weight" value="weight">
-                                        <label for="cat-weight" class="category-label">
-                                            <i class="bi bi-speedometer2" style="color: #10b981;"></i>
+                                    <div class="col-6 col-md-4">
+                                        <input type="radio" name="category" id="cat-weight" value="weight" class="d-none category-radio">
+                                        <label for="cat-weight" class="category-label bg-white border border-2 rounded-4 p-3 d-flex flex-column align-items-center text-center w-100 h-100">
+                                            <i class="bi bi-speedometer2 fs-1 text-success mb-2"></i>
                                             <span>体重測定</span>
                                         </label>
                                     </div>
-                                    <div class="category-option">
-                                        <input type="radio" name="category" id="cat-medication" value="medication">
-                                        <label for="cat-medication" class="category-label">
-                                            <i class="bi bi-capsule" style="color: #ec4899;"></i>
+                                    <div class="col-6 col-md-4">
+                                        <input type="radio" name="category" id="cat-medication" value="medication" class="d-none category-radio">
+                                        <label for="cat-medication" class="category-label bg-white border border-2 rounded-4 p-3 d-flex flex-column align-items-center text-center w-100 h-100">
+                                            <i class="bi bi-capsule fs-1 text-danger mb-2"></i>
                                             <span>投薬</span>
                                         </label>
                                     </div>
-                                    <div class="category-option">
-                                        <input type="radio" name="category" id="cat-daily" value="daily">
-                                        <label for="cat-daily" class="category-label">
-                                            <i class="bi bi-sun" style="color: #fb923c;"></i>
+                                    <div class="col-6 col-md-4">
+                                        <input type="radio" name="category" id="cat-daily" value="daily" class="d-none category-radio">
+                                        <label for="cat-daily" class="category-label bg-white border border-2 rounded-4 p-3 d-flex flex-column align-items-center text-center w-100 h-100">
+                                            <i class="bi bi-sun fs-1 text-orange mb-2"></i>
                                             <span>日常記録</span>
                                         </label>
                                     </div>
-                                    <div class="category-option">
-                                        <input type="radio" name="category" id="cat-other" value="other">
-                                        <label for="cat-other" class="category-label">
-                                            <i class="bi bi-three-dots" style="color: #6b7280;"></i>
+                                    <div class="col-6 col-md-4">
+                                        <input type="radio" name="category" id="cat-other" value="other" class="d-none category-radio">
+                                        <label for="cat-other" class="category-label bg-white border border-2 rounded-4 p-3 d-flex flex-column align-items-center text-center w-100 h-100">
+                                            <i class="bi bi-three-dots fs-1 text-secondary mb-2"></i>
                                             <span>その他</span>
                                         </label>
                                     </div>
@@ -589,129 +136,127 @@
                         </div>
 
                         <!-- 記録内容 -->
-                        <div class="form-section">
-                            <h3 class="section-title">
-                                <i class="bi bi-chat-left-text-fill"></i>
+                        <div class="form-section mb-5 pb-4 border-bottom">
+                            <h3 class="section-title d-flex align-items-center gap-2 text-brown fw-bold fs-4 mb-4">
+                                <i class="bi bi-chat-left-text-fill text-success"></i>
                                 記録内容
                             </h3>
 
                             <div class="mb-4">
-                                <label class="form-label">タイトル<span class="required-mark">*</span></label>
-                                <input type="text" class="form-control" placeholder="例：定期健康診断、朝の散歩" required>
-                                <div class="help-text">
+                                <label class="form-label fw-semibold text-brown">タイトル<span class="text-danger">*</span></label>
+                                <input type="text" class="form-control border-2 rounded-4 p-3" placeholder="例：定期健康診断、朝の散歩" required>
+                                <div class="text-muted small mt-2">
                                     <i class="bi bi-lightbulb"></i> 簡潔でわかりやすいタイトルをつけましょう
                                 </div>
                             </div>
 
                             <div class="mb-4">
-                                <label class="form-label">詳細内容<span class="required-mark">*</span></label>
-                                <textarea class="form-control" placeholder="今日のペットの様子や気づいたことを記録してください..."
-                                    required></textarea>
-                                <div class="help-text">
+                                <label class="form-label fw-semibold text-brown">詳細内容<span class="text-danger">*</span></label>
+                                <textarea class="form-control border-2 rounded-4 p-3" style="min-height: 150px;" placeholder="今日のペットの様子や気づいたことを記録してください..." required></textarea>
+                                <div class="text-muted small mt-2">
                                     <i class="bi bi-chat-quote"></i> 健康状態、行動、食事、気づいたことなどを詳しく記録しましょう
                                 </div>
                             </div>
 
                             <div class="mb-4">
-                                <label class="form-label">ペットの気分</label>
-                                <div class="mood-selector">
-                                    <span class="mood-option" data-mood="very-happy" title="とても元気">😄</span>
-                                    <span class="mood-option" data-mood="happy" title="元気">😊</span>
-                                    <span class="mood-option active" data-mood="normal" title="普通">😐</span>
-                                    <span class="mood-option" data-mood="tired" title="疲れ気味">😔</span>
-                                    <span class="mood-option" data-mood="sick" title="体調不良">😷</span>
+                                <label class="form-label fw-semibold text-brown">ペットの気分</label>
+                                <div class="mood-selector d-flex gap-3 justify-content-center py-3">
+                                    <span class="mood-option fs-1" data-mood="very-happy" title="とても元気" style="cursor: pointer;">😄</span>
+                                    <span class="mood-option fs-1" data-mood="happy" title="元気" style="cursor: pointer;">😊</span>
+                                    <span class="mood-option fs-1 active" data-mood="normal" title="普通" style="cursor: pointer;">😐</span>
+                                    <span class="mood-option fs-1" data-mood="tired" title="疲れ気味" style="cursor: pointer;">😔</span>
+                                    <span class="mood-option fs-1" data-mood="sick" title="体調不良" style="cursor: pointer;">😷</span>
                                 </div>
-                                <div class="help-text text-center mt-2">
+                                <div class="text-muted small text-center">
                                     クリックしてペットの気分を選択
                                 </div>
                             </div>
                         </div>
 
                         <!-- 測定値 -->
-                        <div class="form-section">
-                            <h3 class="section-title">
-                                <i class="bi bi-graph-up-arrow"></i>
+                        <div class="form-section mb-5 pb-4 border-bottom">
+                            <h3 class="section-title d-flex align-items-center gap-2 text-brown fw-bold fs-4 mb-4">
+                                <i class="bi bi-graph-up-arrow text-success"></i>
                                 測定値（任意）
                             </h3>
 
                             <div class="row">
                                 <div class="col-md-6 mb-4">
-                                    <label class="form-label">体重</label>
+                                    <label class="form-label fw-semibold text-brown">体重</label>
                                     <div class="input-group">
-                                        <input type="number" class="form-control" placeholder="8.5" step="0.1">
-                                        <span class="input-group-text">kg</span>
+                                        <input type="number" class="form-control border-2 rounded-start-4 p-3" placeholder="8.5" step="0.1">
+                                        <span class="input-group-text bg-light border-2 rounded-end-4">kg</span>
                                     </div>
                                 </div>
                                 <div class="col-md-6 mb-4">
-                                    <label class="form-label">体温</label>
+                                    <label class="form-label fw-semibold text-brown">体温</label>
                                     <div class="input-group">
-                                        <input type="number" class="form-control" placeholder="38.5" step="0.1">
-                                        <span class="input-group-text">℃</span>
+                                        <input type="number" class="form-control border-2 rounded-start-4 p-3" placeholder="38.5" step="0.1">
+                                        <span class="input-group-text bg-light border-2 rounded-end-4">℃</span>
                                     </div>
                                 </div>
                                 <div class="col-md-6 mb-4">
-                                    <label class="form-label">水分摂取量</label>
+                                    <label class="form-label fw-semibold text-brown">水分摂取量</label>
                                     <div class="input-group">
-                                        <input type="number" class="form-control" placeholder="750">
-                                        <span class="input-group-text">ml</span>
+                                        <input type="number" class="form-control border-2 rounded-start-4 p-3" placeholder="750">
+                                        <span class="input-group-text bg-light border-2 rounded-end-4">ml</span>
                                     </div>
                                 </div>
                                 <div class="col-md-6 mb-4">
-                                    <label class="form-label">運動量（歩数）</label>
+                                    <label class="form-label fw-semibold text-brown">運動量（歩数）</label>
                                     <div class="input-group">
-                                        <input type="number" class="form-control" placeholder="8500">
-                                        <span class="input-group-text">歩</span>
+                                        <input type="number" class="form-control border-2 rounded-start-4 p-3" placeholder="8500">
+                                        <span class="input-group-text bg-light border-2 rounded-end-4">歩</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
                         <!-- 写真アップロード -->
-                        <div class="form-section">
-                            <h3 class="section-title">
-                                <i class="bi bi-images"></i>
+                        <div class="form-section mb-5 pb-4 border-bottom">
+                            <h3 class="section-title d-flex align-items-center gap-2 text-brown fw-bold fs-4 mb-4">
+                                <i class="bi bi-images text-success"></i>
                                 写真を追加（任意）
                             </h3>
 
-                            <div class="file-upload-area" onclick="document.getElementById('fileInput').click()">
-                                <i class="bi bi-cloud-upload"></i>
-                                <div class="upload-text">クリックまたはドラッグ&ドロップで写真を追加</div>
-                                <div class="upload-hint">PNG, JPG, GIF（最大5MB、最大10枚まで）</div>
-                                <input type="file" id="fileInput" multiple accept="image/*" style="display: none;"
-                                    onchange="previewImages(event)">
+                            <div class="file-upload-area border border-2 border-dashed rounded-4 p-5 text-center bg-light" style="cursor: pointer;" onclick="document.getElementById('fileInput').click()">
+                                <i class="bi bi-cloud-upload fs-1 text-success mb-3 d-block"></i>
+                                <div class="fw-semibold text-brown mb-2">クリックまたはドラッグ&ドロップで写真を追加</div>
+                                <div class="text-muted small">PNG, JPG, GIF（最大5MB、最大10枚まで）</div>
+                                <input type="file" id="fileInput" multiple accept="image/*" class="d-none" onchange="previewImages(event)">
                             </div>
 
-                            <div class="image-preview-container" id="imagePreviewContainer">
+                            <div class="image-preview-container d-flex gap-3 flex-wrap mt-4" id="imagePreviewContainer">
                                 <!-- プレビュー画像がここに表示されます -->
                             </div>
                         </div>
 
                         <!-- タグ -->
-                        <div class="form-section">
-                            <h3 class="section-title">
-                                <i class="bi bi-tags-fill"></i>
+                        <div class="form-section mb-5">
+                            <h3 class="section-title d-flex align-items-center gap-2 text-brown fw-bold fs-4 mb-4">
+                                <i class="bi bi-tags-fill text-success"></i>
                                 タグ（任意）
                             </h3>
 
                             <div class="mb-3">
-                                <label class="form-label">タグを追加</label>
-                                <div class="tag-input-container" id="tagContainer">
-                                    <input type="text" class="tag-input-field" id="tagInput" placeholder="タグを入力してEnter">
+                                <label class="form-label fw-semibold text-brown">タグを追加</label>
+                                <div class="tag-input-container border border-2 rounded-4 p-3 d-flex flex-wrap gap-2" id="tagContainer" style="min-height: 60px;">
+                                    <input type="text" class="tag-input-field border-0 flex-grow-1" id="tagInput" placeholder="タグを入力してEnter" style="outline: none; min-width: 150px;">
                                 </div>
-                                <div class="help-text">
+                                <div class="text-muted small mt-2">
                                     <i class="bi bi-info-circle"></i> Enterキーでタグを追加できます
                                 </div>
                             </div>
 
                             <div>
-                                <label class="form-label">おすすめタグ</label>
-                                <div class="suggested-tags">
-                                    <span class="suggested-tag" onclick="addTag('散歩')">#散歩</span>
-                                    <span class="suggested-tag" onclick="addTag('食事')">#食事</span>
-                                    <span class="suggested-tag" onclick="addTag('遊び')">#遊び</span>
-                                    <span class="suggested-tag" onclick="addTag('しつけ')">#しつけ</span>
-                                    <span class="suggested-tag" onclick="addTag('健康')">#健康</span>
-                                    <span class="suggested-tag" onclick="addTag('成長')">#成長</span>
+                                <label class="form-label fw-semibold text-brown">おすすめタグ</label>
+                                <div class="suggested-tags d-flex gap-2 flex-wrap">
+                                    <span class="suggested-tag bg-white border border-2 rounded-pill px-3 py-2 small" style="cursor: pointer;" onclick="addTag('散歩')">#散歩</span>
+                                    <span class="suggested-tag bg-white border border-2 rounded-pill px-3 py-2 small" style="cursor: pointer;" onclick="addTag('食事')">#食事</span>
+                                    <span class="suggested-tag bg-white border border-2 rounded-pill px-3 py-2 small" style="cursor: pointer;" onclick="addTag('遊び')">#遊び</span>
+                                    <span class="suggested-tag bg-white border border-2 rounded-pill px-3 py-2 small" style="cursor: pointer;" onclick="addTag('しつけ')">#しつけ</span>
+                                    <span class="suggested-tag bg-white border border-2 rounded-pill px-3 py-2 small" style="cursor: pointer;" onclick="addTag('健康')">#健康</span>
+                                    <span class="suggested-tag bg-white border border-2 rounded-pill px-3 py-2 small" style="cursor: pointer;" onclick="addTag('成長')">#成長</span>
                                 </div>
                             </div>
                         </div>
@@ -719,10 +264,10 @@
                         <!-- ボタン -->
                         <div class="text-center mt-4">
                             <div class="d-flex gap-3 justify-content-center flex-wrap">
-                                <button type="button" class="btn btn-draft" onclick="saveDraft()">
+                                <button type="button" class="btn btn-outline-success btn-lg rounded-pill px-5 fw-bold" onclick="saveDraft()">
                                     <i class="bi bi-save"></i> 下書き保存
                                 </button>
-                                <button type="submit" class="btn btn-submit">
+                                <button type="submit" class="btn btn-gradient btn-lg text-white rounded-pill px-5 fw-bold shadow">
                                     <i class="bi bi-check-circle"></i> 投稿する
                                 </button>
                             </div>
@@ -733,58 +278,54 @@
 
             <!-- サイドバー -->
             <div class="col-lg-4">
-                <div class="info-card">
-                    <h5 class="info-card-title">
+                <div class="info-card bg-gradient rounded-4 p-4 mb-4">
+                    <h5 class="fw-bold text-brown mb-3">
                         <i class="bi bi-lightbulb-fill"></i> 記録のポイント
                     </h5>
-                    <ul>
-                        <li>毎日の健康状態を記録することで、変化に気づきやすくなります</li>
-                        <li>写真を添付すると、成長の記録が見返しやすくなります</li>
-                        <li>気になることは小さなことでもメモしておきましょう</li>
-                        <li>定期的な体重測定は健康管理に重要です</li>
+                    <ul class="text-brown mb-0">
+                        <li class="mb-2">毎日の健康状態を記録することで、変化に気づきやすくなります</li>
+                        <li class="mb-2">写真を添付すると、成長の記録が見返しやすくなります</li>
+                        <li class="mb-2">気になることは小さなことでもメモしておきましょう</li>
+                        <li class="mb-0">定期的な体重測定は健康管理に重要です</li>
                     </ul>
                 </div>
 
-                <div class="info-card">
-                    <h5 class="info-card-title">
+                <div class="info-card bg-gradient rounded-4 p-4 mb-4">
+                    <h5 class="fw-bold text-brown mb-3">
                         <i class="bi bi-bar-chart-line-fill"></i> 今月の記録状況
                     </h5>
                     <div class="mb-3">
                         <div class="d-flex justify-content-between mb-2">
-                            <span>記録日数</span>
-                            <strong style="color: var(--primary-color);">18日 / 20日</strong>
+                            <span class="text-brown">記録日数</span>
+                            <strong class="text-success">18日 / 20日</strong>
                         </div>
-                        <div class="progress" style="height: 10px; border-radius: 10px;">
-                            <div class="progress-bar"
-                                style="width: 90%; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));">
-                            </div>
+                        <div class="progress rounded-pill" style="height: 10px;">
+                            <div class="progress-bar bg-gradient" style="width: 90%;"></div>
                         </div>
                     </div>
                     <div class="text-center mt-3">
-                        <p class="mb-0" style="color: var(--brown-color);">
+                        <p class="mb-0 text-brown">
                             <i class="bi bi-trophy-fill text-warning"></i>
                             あと2日で目標達成！
                         </p>
                     </div>
                 </div>
 
-                <div class="info-card">
-                    <h5 class="info-card-title">
+                <div class="info-card bg-gradient rounded-4 p-4">
+                    <h5 class="fw-bold text-brown mb-3">
                         <i class="bi bi-clock-history"></i> 最近の記録
                     </h5>
                     <div class="small">
-                        <div class="d-flex justify-content-between mb-2 pb-2"
-                            style="border-bottom: 1px solid rgba(0,0,0,0.1);">
-                            <span>体重測定</span>
+                        <div class="d-flex justify-content-between mb-2 pb-2 border-bottom">
+                            <span class="text-brown">体重測定</span>
                             <span class="text-muted">11/18</span>
                         </div>
-                        <div class="d-flex justify-content-between mb-2 pb-2"
-                            style="border-bottom: 1px solid rgba(0,0,0,0.1);">
-                            <span>定期健診</span>
+                        <div class="d-flex justify-content-between mb-2 pb-2 border-bottom">
+                            <span class="text-brown">定期健診</span>
                             <span class="text-muted">11/10</span>
                         </div>
                         <div class="d-flex justify-content-between">
-                            <span>投薬</span>
+                            <span class="text-brown">投薬</span>
                             <span class="text-muted">11/05</span>
                         </div>
                     </div>
@@ -794,9 +335,9 @@
     </div>
 
     <!-- Toast通知 -->
-    <div class="toast-container">
-        <div class="toast toast-custom" id="successToast" role="alert">
-            <div class="toast-header">
+    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999; margin-top: 80px;">
+        <div class="toast" id="successToast" role="alert">
+            <div class="toast-header bg-gradient text-white border-0">
                 <i class="bi bi-check-circle-fill me-2"></i>
                 <strong class="me-auto">投稿完了</strong>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
@@ -806,8 +347,8 @@
             </div>
         </div>
 
-        <div class="toast toast-custom" id="draftToast" role="alert">
-            <div class="toast-header" style="background: linear-gradient(135deg, #3b82f6, #06b6d4);">
+        <div class="toast" id="draftToast" role="alert">
+            <div class="toast-header bg-primary text-white border-0">
                 <i class="bi bi-save-fill me-2"></i>
                 <strong class="me-auto">下書き保存</strong>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
@@ -817,8 +358,8 @@
             </div>
         </div>
 
-        <div class="toast toast-custom" id="errorToast" role="alert">
-            <div class="toast-header" style="background: linear-gradient(135deg, #ef4444, #dc2626);">
+        <div class="toast" id="errorToast" role="alert">
+            <div class="toast-header bg-danger text-white border-0">
                 <i class="bi bi-exclamation-triangle-fill me-2"></i>
                 <strong class="me-auto">エラー</strong>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
@@ -829,8 +370,7 @@
         </div>
     </div>
 
-    <footer class="bg-dark text-white pt-5 pb-4"
-        style="border-radius: 50px 50px 0 0; background-color: var(--brown-color) !important;">
+    <footer class="bg-brown text-white pt-5 pb-4 mt-5 rounded-top-5">
         <div class="container text-center text-md-start">
             <div class="row">
                 <div class="col-md-4 mb-4">
@@ -840,26 +380,26 @@
                 <div class="col-md-2 mb-4">
                     <h6 class="fw-bold mb-4">サイト情報</h6>
                     <ul class="list-unstyled small opacity-75 lh-lg">
-                        <li><a href="">About</a></li>
-                        <li><a href="">利用規約</a></li>
-                        <li><a href="privacy.html">プライバシー</a></li>
+                        <li><a href="" class="text-white text-decoration-none">About</a></li>
+                        <li><a href="" class="text-white text-decoration-none">利用規約</a></li>
+                        <li><a href="privacy.html" class="text-white text-decoration-none">プライバシー</a></li>
                     </ul>
                 </div>
                 <div class="col-md-2 mb-4">
                     <h6 class="fw-bold mb-4">サポート</h6>
                     <ul class="list-unstyled small opacity-75 lh-lg">
-                        <li><a href="">ヘルプ</a></li>
-                        <li><a href="">お問い合わせ</a></li>
-                        <li><a href="">FAQ</a></li>
+                        <li><a href="" class="text-white text-decoration-none">ヘルプ</a></li>
+                        <li><a href="" class="text-white text-decoration-none">お問い合わせ</a></li>
+                        <li><a href="" class="text-white text-decoration-none">FAQ</a></li>
                     </ul>
                 </div>
                 <div class="col-md-4 mb-4 text-center text-md-end">
                     <h6 class="fw-bold mb-4">フォローする</h6>
                     <div class="d-flex justify-content-center justify-content-md-end gap-3">
-                        <a href="#" class="fs-3"><i class="bi bi-twitter"></i></a>
-                        <a href="#" class="fs-3"><i class="bi bi-instagram"></i></a>
-                        <a href="#" class="fs-3"><i class="bi bi-youtube"></i></a>
-                        <a href="#" class="fs-3"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="fs-3 text-white text-decoration-none"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="fs-3 text-white text-decoration-none"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="fs-3 text-white text-decoration-none"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="fs-3 text-white text-decoration-none"><i class="bi bi-facebook"></i></a>
                     </div>
                 </div>
             </div>
@@ -895,6 +435,21 @@
             });
         });
 
+        // カテゴリラジオボタンのスタイル
+        document.querySelectorAll('.category-radio').forEach(radio => {
+            radio.addEventListener('change', function() {
+                document.querySelectorAll('.category-label').forEach(label => {
+                    label.classList.remove('border-success', 'bg-gradient');
+                    label.classList.add('border-2');
+                });
+                if (this.checked) {
+                    const label = document.querySelector(`label[for="${this.id}"]`);
+                    label.classList.add('border-success', 'bg-gradient');
+                    label.classList.remove('border-2');
+                }
+            });
+        });
+
         // 画像プレビュー
         let selectedFiles = [];
 
@@ -918,10 +473,12 @@
 
                 reader.onload = function (e) {
                     const preview = document.createElement('div');
-                    preview.className = 'image-preview';
+                    preview.className = 'image-preview position-relative rounded-3 overflow-hidden shadow-sm';
+                    preview.style.width = '120px';
+                    preview.style.height = '120px';
                     preview.innerHTML = `
-                        <img src="${e.target.result}" alt="プレビュー">
-                        <button class="remove-btn" onclick="removeImage(${selectedFiles.length - 1})">
+                        <img src="${e.target.result}" class="w-100 h-100" style="object-fit: cover;" alt="プレビュー">
+                        <button class="btn btn-danger btn-sm position-absolute top-0 end-0 m-1 rounded-circle p-0" style="width: 30px; height: 30px;" onclick="removeImage(${selectedFiles.length - 1})">
                             <i class="bi bi-x"></i>
                         </button>
                     `;
@@ -941,10 +498,12 @@
                 const reader = new FileReader();
                 reader.onload = function (e) {
                     const preview = document.createElement('div');
-                    preview.className = 'image-preview';
+                    preview.className = 'image-preview position-relative rounded-3 overflow-hidden shadow-sm';
+                    preview.style.width = '120px';
+                    preview.style.height = '120px';
                     preview.innerHTML = `
-                        <img src="${e.target.result}" alt="プレビュー">
-                        <button class="remove-btn" onclick="removeImage(${idx})">
+                        <img src="${e.target.result}" class="w-100 h-100" style="object-fit: cover;" alt="プレビュー">
+                        <button class="btn btn-danger btn-sm position-absolute top-0 end-0 m-1 rounded-circle p-0" style="width: 30px; height: 30px;" onclick="removeImage(${idx})">
                             <i class="bi bi-x"></i>
                         </button>
                     `;
@@ -987,10 +546,10 @@
 
             tags.forEach((tag, index) => {
                 const tagElement = document.createElement('div');
-                tagElement.className = 'tag-item';
+                tagElement.className = 'tag-item bg-gradient text-white rounded-pill px-3 py-2 d-inline-flex align-items-center gap-2 small fw-semibold';
                 tagElement.innerHTML = `
                     <span>${tag}</span>
-                    <span class="remove-tag" onclick="removeTag(${index})">×</span>
+                    <span class="bg-white bg-opacity-25 rounded-circle d-flex align-items-center justify-content-center" style="width: 20px; height: 20px; cursor: pointer; font-size: 0.8rem;" onclick="removeTag(${index})">×</span>
                 `;
                 container.appendChild(tagElement);
             });
@@ -1022,6 +581,16 @@
             }
         });
 
+        // おすすめタグのホバー効果
+        document.querySelectorAll('.suggested-tag').forEach(tag => {
+            tag.addEventListener('mouseenter', function() {
+                this.classList.add('border-success', 'bg-success-subtle');
+            });
+            tag.addEventListener('mouseleave', function() {
+                this.classList.remove('border-success', 'bg-success-subtle');
+            });
+        });
+
         // フォーム送信
         document.getElementById('recordForm').addEventListener('submit', function (e) {
             e.preventDefault();
@@ -1043,9 +612,13 @@
                 tags = [];
                 selectedFiles = [];
                 document.getElementById('imagePreviewContainer').innerHTML = '';
-                document.getElementById('tagContainer').innerHTML = '<input type="text" class="tag-input-field" id="tagInput" placeholder="タグを入力してEnter">';
+                document.getElementById('tagContainer').innerHTML = '<input type="text" class="tag-input-field border-0 flex-grow-1" id="tagInput" placeholder="タグを入力してEnter" style="outline: none; min-width: 150px;">';
                 document.querySelectorAll('.mood-option').forEach(opt => opt.classList.remove('active'));
                 document.querySelector('.mood-option[data-mood="normal"]').classList.add('active');
+                document.querySelectorAll('.category-label').forEach(label => {
+                    label.classList.remove('border-success', 'bg-gradient');
+                    label.classList.add('border-2');
+                });
                 setToday();
             }, 2000);
         });
@@ -1070,19 +643,16 @@
 
         uploadArea.addEventListener('dragover', (e) => {
             e.preventDefault();
-            uploadArea.style.borderColor = 'var(--primary-color)';
-            uploadArea.style.background = 'rgba(16, 185, 129, 0.05)';
+            uploadArea.classList.add('border-success', 'bg-success-subtle');
         });
 
         uploadArea.addEventListener('dragleave', () => {
-            uploadArea.style.borderColor = '#e5e7eb';
-            uploadArea.style.background = '#fafafa';
+            uploadArea.classList.remove('border-success', 'bg-success-subtle');
         });
 
         uploadArea.addEventListener('drop', (e) => {
             e.preventDefault();
-            uploadArea.style.borderColor = '#e5e7eb';
-            uploadArea.style.background = '#fafafa';
+            uploadArea.classList.remove('border-success', 'bg-success-subtle');
 
             const files = e.dataTransfer.files;
             const fileInput = document.getElementById('fileInput');

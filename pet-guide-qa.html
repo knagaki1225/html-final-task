@@ -8,287 +8,13 @@
     <link rel="icon" href="favicon.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-    <style>
-        :root {
-            --primary-color: #10b981;
-            --secondary-color: #f59e0b;
-            --accent-color: #fb923c;
-            --brown-color: #78350f;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #fef3c7;
-        }
-
-        .navbar {
-            background-color: white;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        .navbar-brand {
-            font-weight: bold;
-            color: var(--primary-color) !important;
-            font-size: 1.5rem;
-        }
-
-        .nav-link {
-            color: var(--brown-color) !important;
-            font-weight: 500;
-            margin: 0 10px;
-        }
-
-        .nav-link:hover,
-        .nav-link.active {
-            color: var(--primary-color) !important;
-        }
-
-        .page-header {
-            background: linear-gradient(135deg, #dcfce7 0%, #fed7aa 100%);
-            padding: 60px 0;
-            border-radius: 0 0 50px 50px;
-            margin-bottom: 40px;
-        }
-
-        .search-box {
-            background: white;
-            border-radius: 50px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            padding: 8px;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .search-box input {
-            border: none;
-            padding: 12px 20px;
-            border-radius: 50px;
-            width: 100%;
-        }
-
-        .search-box input:focus {
-            outline: none;
-        }
-
-        .search-box button {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            border: none;
-            color: white;
-            padding: 12px 30px;
-            border-radius: 50px;
-            font-weight: bold;
-        }
-
-        .category-tabs {
-            background: white;
-            border-radius: 30px;
-            padding: 10px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-            margin-bottom: 30px;
-        }
-
-        .category-tabs .nav-link {
-            border-radius: 25px;
-            padding: 12px 25px;
-            color: var(--brown-color);
-            font-weight: 600;
-            margin: 5px;
-            transition: all 0.3s ease;
-        }
-
-        .category-tabs .nav-link:hover {
-            background-color: rgba(16, 185, 129, 0.1);
-        }
-
-        .category-tabs .nav-link.active {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white !important;
-        }
-
-        .accordion-item {
-            background: white;
-            border: none;
-            border-radius: 20px !important;
-            margin-bottom: 15px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-        }
-
-        .accordion-button {
-            background-color: white;
-            color: var(--brown-color);
-            font-weight: 600;
-            font-size: 1.1rem;
-            padding: 20px 25px;
-            border-radius: 20px !important;
-        }
-
-        .accordion-button:not(.collapsed) {
-            background: linear-gradient(135deg, #dcfce7, #fed7aa);
-            color: var(--brown-color);
-            box-shadow: none;
-        }
-
-        .accordion-button:focus {
-            box-shadow: none;
-            border: none;
-        }
-
-        .accordion-button::after {
-            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%2378350f'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
-        }
-
-        .accordion-body {
-            padding: 25px;
-            background-color: #fefefe;
-        }
-
-        .question-meta {
-            display: flex;
-            gap: 15px;
-            margin-top: 15px;
-            flex-wrap: wrap;
-        }
-
-        .meta-item {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            color: #6b7280;
-            font-size: 0.9rem;
-        }
-
-        .badge-category {
-            background: var(--secondary-color);
-            color: white;
-            padding: 5px 15px;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-
-        .sidebar-card {
-            background: white;
-            border-radius: 25px;
-            padding: 25px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-            margin-bottom: 20px;
-        }
-
-        .ranking-item {
-            display: flex;
-            align-items: start;
-            padding: 15px 0;
-            border-bottom: 1px solid #f3f4f6;
-        }
-
-        .ranking-item:last-child {
-            border-bottom: none;
-        }
-
-        .ranking-number {
-            width: 35px;
-            height: 35px;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            flex-shrink: 0;
-            margin-right: 15px;
-        }
-
-        .ranking-number.gold {
-            background: linear-gradient(135deg, #fbbf24, #f59e0b);
-        }
-
-        .ranking-number.silver {
-            background: linear-gradient(135deg, #d1d5db, #9ca3af);
-        }
-
-        .ranking-number.bronze {
-            background: linear-gradient(135deg, #d97706, #92400e);
-        }
-
-        .btn-post-question {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            border: none;
-            color: white;
-            padding: 15px 40px;
-            border-radius: 50px;
-            font-weight: bold;
-            font-size: 1.1rem;
-            width: 100%;
-            transition: all 0.3s ease;
-        }
-
-        .btn-post-question:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
-        }
-
-        .stats-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background: rgba(16, 185, 129, 0.1);
-            color: var(--primary-color);
-            padding: 8px 15px;
-            border-radius: 50px;
-            font-weight: 600;
-        }
-
-        footer {
-            background-color: var(--brown-color);
-            color: white;
-            padding: 40px 0;
-            margin-top: 80px;
-            border-radius: 50px 50px 0 0;
-        }
-
-        .answer-highlight {
-            background-color: #f0fdf4;
-            border-left: 4px solid var(--primary-color);
-            padding: 15px;
-            border-radius: 10px;
-            margin-top: 15px;
-        }
-
-        .helpful-btn {
-            background-color: transparent;
-            border: 2px solid var(--primary-color);
-            color: var(--primary-color);
-            padding: 8px 20px;
-            border-radius: 50px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        .helpful-btn:hover {
-            background-color: var(--primary-color);
-            color: white;
-        }
-
-        /* カスタムリンクスタイル */
-        a {
-            text-decoration: none;
-            color: inherit;
-            transition: opacity 0.2s;
-        }
-
-        a:hover {
-            opacity: 0.8;
-            color: inherit;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="bg-warning-subtle">
     <nav class="navbar navbar-expand-lg sticky-top bg-white shadow-sm py-3">
         <div class="container">
-            <a class="navbar-brand fw-bold fs-4" href="index.html" style="color: var(--primary-color);">
+            <a class="navbar-brand fw-bold fs-4 text-success" href="index.html">
                 <i class="bi bi-heart-fill text-danger"></i> PetLife
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -296,11 +22,11 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto mb-2 mb-lg-0 fw-medium">
-                    <li class="nav-item"><a class="nav-link px-3" href="index.html">ホーム</a></li>
-                    <li class="nav-item"><a class="nav-link px-3" href="pet-guide-list.html">ペット図鑑</a></li>
-                    <li class="nav-item"><a class="nav-link px-3" href="pet-care-guide.html">飼い方ガイド</a></li>
-                    <li class="nav-item"><a class="nav-link px-3" href="pet-guide-qa.html">Q&A</a></li>
-                    <li class="nav-item"><a class="nav-link px-3" href="pet-guide-record.html">飼育記録</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 text-brown" href="index.html">ホーム</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 text-brown" href="pet-guide-list.html">ペット図鑑</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 text-brown" href="pet-care-guide.html">飼い方ガイド</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 text-brown active" href="pet-guide-qa.html">Q&A</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 text-brown" href="pet-guide-record.html">飼育記録</a></li>
                 </ul>
                 <a href="login.html" class="btn btn-outline-success rounded-pill px-4 fw-bold ms-lg-3">
                     <i class="bi bi-person-circle me-1"></i> ログイン
@@ -309,29 +35,37 @@
         </div>
     </nav>
 
-    <div class="page-header">
+    <div class="page-header bg-gradient rounded-bottom-5 py-5 mb-5">
         <div class="container">
             <div class="text-center mb-4">
-                <h1 class="display-4 fw-bold" style="color: var(--brown-color);">
+                <h1 class="display-4 fw-bold text-brown">
                     <i class="bi bi-chat-dots-fill"></i> Q&A・お悩み相談
                 </h1>
-                <p class="lead" style="color: var(--brown-color);">
+                <p class="lead text-brown">
                     ペットに関する疑問や悩みを解決しましょう
                 </p>
             </div>
 
-            <div class="search-box">
+            <div class="search-box bg-white rounded-pill shadow p-2 mx-auto" style="max-width: 600px;">
                 <div class="d-flex align-items-center">
-                    <input type="text" class="flex-grow-1" placeholder="質問を検索...（例：犬のしつけ、猫の健康）">
-                    <button type="button"><i class="bi bi-search"></i> 検索</button>
+                    <input type="text" class="flex-grow-1 border-0 px-3 py-2 rounded-pill" placeholder="質問を検索...（例：犬のしつけ、猫の健康）" style="outline: none;">
+                    <button type="button" class="btn btn-gradient text-white rounded-pill px-4 fw-bold">
+                        <i class="bi bi-search"></i> 検索
+                    </button>
                 </div>
             </div>
 
             <div class="text-center mt-4">
                 <div class="d-flex justify-content-center gap-3 flex-wrap">
-                    <span class="stats-badge"><i class="bi bi-chat-left-text"></i> 3,245件の質問</span>
-                    <span class="stats-badge"><i class="bi bi-people"></i> 12,890人の回答者</span>
-                    <span class="stats-badge"><i class="bi bi-check-circle"></i> 解決率 94%</span>
+                    <span class="stats-badge bg-success-subtle text-success rounded-pill px-3 py-2 fw-semibold d-inline-flex align-items-center gap-2">
+                        <i class="bi bi-chat-left-text"></i> 3,245件の質問
+                    </span>
+                    <span class="stats-badge bg-success-subtle text-success rounded-pill px-3 py-2 fw-semibold d-inline-flex align-items-center gap-2">
+                        <i class="bi bi-people"></i> 12,890人の回答者
+                    </span>
+                    <span class="stats-badge bg-success-subtle text-success rounded-pill px-3 py-2 fw-semibold d-inline-flex align-items-center gap-2">
+                        <i class="bi bi-check-circle"></i> 解決率 94%
+                    </span>
                 </div>
             </div>
         </div>
@@ -340,29 +74,25 @@
     <div class="container">
         <div class="row">
             <div class="col-lg-8">
-                <div class="category-tabs">
+                <div class="category-tabs bg-white rounded-5 shadow-sm p-2 mb-4">
                     <ul class="nav nav-pills justify-content-center flex-wrap" id="categoryTabs" role="tablist">
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#all" type="button"
-                                role="tab">
+                            <button class="nav-link active rounded-pill px-4 py-2 fw-semibold m-1" data-bs-toggle="pill" data-bs-target="#all" type="button" role="tab">
                                 <i class="bi bi-grid"></i> すべて
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#dog" type="button"
-                                role="tab">
+                            <button class="nav-link rounded-pill px-4 py-2 fw-semibold m-1" data-bs-toggle="pill" data-bs-target="#dog" type="button" role="tab">
                                 <i class="bi bi-emoji-smile"></i> 犬
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#cat" type="button"
-                                role="tab">
+                            <button class="nav-link rounded-pill px-4 py-2 fw-semibold m-1" data-bs-toggle="pill" data-bs-target="#cat" type="button" role="tab">
                                 <i class="bi bi-emoji-heart-eyes"></i> 猫
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#health" type="button"
-                                role="tab">
+                            <button class="nav-link rounded-pill px-4 py-2 fw-semibold m-1" data-bs-toggle="pill" data-bs-target="#health" type="button" role="tab">
                                 <i class="bi bi-heart-pulse"></i> 健康
                             </button>
                         </li>
@@ -371,37 +101,36 @@
 
                 <div class="tab-content">
                     <div class="tab-pane fade show active" id="all" role="tabpanel">
-                        <div class="accordion" id="faqAccordion">
-                            <div class="accordion-item">
+                        <div class="accordion accordion-custom" id="faqAccordion">
+                            <div class="accordion-item border-0 rounded-4 shadow-sm mb-3 overflow-hidden">
                                 <h2 class="accordion-header">
-                                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
-                                        data-bs-target="#faq1">
+                                    <button class="accordion-button bg-white text-brown fw-semibold rounded-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
                                         <i class="bi bi-question-circle-fill text-primary me-2"></i>
                                         子犬のトイレトレーニングがうまくいきません
                                     </button>
                                 </h2>
                                 <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
-                                    <div class="accordion-body">
+                                    <div class="accordion-body p-4">
                                         <div class="mb-3">
-                                            <span class="badge-category">犬</span>
-                                            <span class="badge-category" style="background: #8b5cf6;">しつけ</span>
+                                            <span class="badge bg-warning text-white rounded-pill px-3 py-2 me-2">犬</span>
+                                            <span class="badge bg-purple text-white rounded-pill px-3 py-2">しつけ</span>
                                         </div>
-                                        <div class="answer-highlight">
+                                        <div class="answer-highlight bg-success-subtle border-start border-4 border-success rounded-3 p-3 mb-3">
                                             <h6 class="fw-bold text-success mb-2">
                                                 <i class="bi bi-check-circle-fill"></i> ベストアンサー
                                             </h6>
-                                            <p>トイレトレーニングは根気が必要です。成功したら褒めること、失敗しても叱らないことが重要です。</p>
+                                            <p class="mb-0">トイレトレーニングは根気が必要です。成功したら褒めること、失敗しても叱らないことが重要です。</p>
                                         </div>
-                                        <div class="question-meta">
-                                            <div class="meta-item">
+                                        <div class="question-meta d-flex gap-3 flex-wrap mb-3 text-muted small">
+                                            <div class="d-flex align-items-center gap-1">
                                                 <i class="bi bi-person-circle"></i><span>ドッグトレーナー山田</span>
                                             </div>
-                                            <div class="meta-item">
+                                            <div class="d-flex align-items-center gap-1">
                                                 <i class="bi bi-hand-thumbs-up"></i><span>312人が参考になった</span>
                                             </div>
                                         </div>
-                                        <div class="mt-3">
-                                            <button class="helpful-btn">
+                                        <div>
+                                            <button class="helpful-btn btn btn-outline-success rounded-pill px-4 fw-semibold">
                                                 <i class="bi bi-hand-thumbs-up"></i> 参考になった
                                             </button>
                                         </div>
@@ -409,36 +138,71 @@
                                 </div>
                             </div>
 
-                            <div class="accordion-item">
+                            <div class="accordion-item border-0 rounded-4 shadow-sm mb-3 overflow-hidden">
                                 <h2 class="accordion-header">
-                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                        data-bs-target="#faq2">
+                                    <button class="accordion-button collapsed bg-white text-brown fw-semibold rounded-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
                                         <i class="bi bi-question-circle-fill text-primary me-2"></i>
                                         猫が急にご飯を食べなくなりました
                                     </button>
                                 </h2>
                                 <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                    <div class="accordion-body">
+                                    <div class="accordion-body p-4">
                                         <div class="mb-3">
-                                            <span class="badge-category" style="background: #fb923c;">猫</span>
-                                            <span class="badge-category" style="background: #ef4444;">健康</span>
+                                            <span class="badge bg-orange text-white rounded-pill px-3 py-2 me-2">猫</span>
+                                            <span class="badge bg-danger text-white rounded-pill px-3 py-2">健康</span>
                                         </div>
-                                        <div class="answer-highlight">
+                                        <div class="answer-highlight bg-success-subtle border-start border-4 border-success rounded-3 p-3 mb-3">
                                             <h6 class="fw-bold text-success mb-2">
                                                 <i class="bi bi-check-circle-fill"></i> ベストアンサー
                                             </h6>
-                                            <p>24時間以上食事を取らない場合は早めに動物病院を受診してください。</p>
+                                            <p class="mb-0">24時間以上食事を取らない場合は早めに動物病院を受診してください。</p>
                                         </div>
-                                        <div class="question-meta">
-                                            <div class="meta-item">
+                                        <div class="question-meta d-flex gap-3 flex-wrap mb-3 text-muted small">
+                                            <div class="d-flex align-items-center gap-1">
                                                 <i class="bi bi-person-circle"></i><span>獣医師・佐藤</span>
                                             </div>
-                                            <div class="meta-item">
+                                            <div class="d-flex align-items-center gap-1">
                                                 <i class="bi bi-hand-thumbs-up"></i><span>487人が参考になった</span>
                                             </div>
                                         </div>
-                                        <div class="mt-3">
-                                            <button class="helpful-btn">
+                                        <div>
+                                            <button class="helpful-btn btn btn-outline-success rounded-pill px-4 fw-semibold">
+                                                <i class="bi bi-hand-thumbs-up"></i> 参考になった
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item border-0 rounded-4 shadow-sm mb-3 overflow-hidden">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed bg-white text-brown fw-semibold rounded-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                        <i class="bi bi-question-circle-fill text-primary me-2"></i>
+                                        初めてのペットにおすすめの種類は？
+                                    </button>
+                                </h2>
+                                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body p-4">
+                                        <div class="mb-3">
+                                            <span class="badge bg-info text-white rounded-pill px-3 py-2 me-2">初心者</span>
+                                            <span class="badge bg-success text-white rounded-pill px-3 py-2">飼育</span>
+                                        </div>
+                                        <div class="answer-highlight bg-success-subtle border-start border-4 border-success rounded-3 p-3 mb-3">
+                                            <h6 class="fw-bold text-success mb-2">
+                                                <i class="bi bi-check-circle-fill"></i> ベストアンサー
+                                            </h6>
+                                            <p class="mb-0">ライフスタイルに合わせて選ぶことが大切です。マンション住まいなら小型犬や猫、時間に余裕があれば大型犬もおすすめです。</p>
+                                        </div>
+                                        <div class="question-meta d-flex gap-3 flex-wrap mb-3 text-muted small">
+                                            <div class="d-flex align-items-center gap-1">
+                                                <i class="bi bi-person-circle"></i><span>ペットアドバイザー</span>
+                                            </div>
+                                            <div class="d-flex align-items-center gap-1">
+                                                <i class="bi bi-hand-thumbs-up"></i><span>256人が参考になった</span>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <button class="helpful-btn btn btn-outline-success rounded-pill px-4 fw-semibold">
                                                 <i class="bi bi-hand-thumbs-up"></i> 参考になった
                                             </button>
                                         </div>
@@ -451,44 +215,57 @@
             </div>
 
             <div class="col-lg-4">
-                <div class="sidebar-card">
-                    <button class="btn btn-post-question">
+                <div class="sidebar-card bg-white rounded-5 shadow-sm p-4 mb-4">
+                    <button class="btn btn-gradient btn-lg text-white rounded-pill px-5 py-3 fw-bold w-100 shadow">
                         <i class="bi bi-plus-circle"></i> 質問を投稿する
                     </button>
                 </div>
 
-                <div class="sidebar-card">
-                    <h5 class="fw-bold mb-4" style="color: var(--brown-color);">
+                <div class="sidebar-card bg-white rounded-5 shadow-sm p-4 mb-4">
+                    <h5 class="fw-bold mb-4 text-brown">
                         <i class="bi bi-trophy-fill text-warning"></i> 人気の質問
                     </h5>
-                    <div class="ranking-item">
-                        <div class="ranking-number gold">1</div>
+                    <div class="ranking-item d-flex align-items-start pb-3 mb-3 border-bottom">
+                        <div class="ranking-number ranking-gold rounded-circle d-flex align-items-center justify-content-center text-white fw-bold flex-shrink-0 me-3" style="width: 35px; height: 35px;">1</div>
                         <div>
                             <h6 class="fw-bold mb-1 small">子犬のワクチン接種スケジュール</h6>
                             <small class="text-muted">523人が参考にしました</small>
                         </div>
                     </div>
-                    <div class="ranking-item">
-                        <div class="ranking-number silver">2</div>
+                    <div class="ranking-item d-flex align-items-start pb-3 mb-3 border-bottom">
+                        <div class="ranking-number ranking-silver rounded-circle d-flex align-items-center justify-content-center text-white fw-bold flex-shrink-0 me-3" style="width: 35px; height: 35px;">2</div>
                         <div>
                             <h6 class="fw-bold mb-1 small">猫の発情期の対処法</h6>
                             <small class="text-muted">487人が参考にしました</small>
                         </div>
                     </div>
-                    <div class="ranking-item">
-                        <div class="ranking-number bronze">3</div>
+                    <div class="ranking-item d-flex align-items-start">
+                        <div class="ranking-number ranking-bronze rounded-circle d-flex align-items-center justify-content-center text-white fw-bold flex-shrink-0 me-3" style="width: 35px; height: 35px;">3</div>
                         <div>
                             <h6 class="fw-bold mb-1 small">ハムスターの寿命について</h6>
                             <small class="text-muted">412人が参考にしました</small>
                         </div>
                     </div>
                 </div>
+
+                <div class="sidebar-card bg-white rounded-5 shadow-sm p-4">
+                    <h5 class="fw-bold mb-3 text-brown">
+                        <i class="bi bi-bookmark-star"></i> おすすめタグ
+                    </h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge bg-success rounded-pill px-3 py-2">#しつけ</span>
+                        <span class="badge bg-warning rounded-pill px-3 py-2">#健康</span>
+                        <span class="badge bg-info rounded-pill px-3 py-2">#食事</span>
+                        <span class="badge bg-danger rounded-pill px-3 py-2">#病気</span>
+                        <span class="badge bg-secondary rounded-pill px-3 py-2">#トイレ</span>
+                        <span class="badge bg-primary rounded-pill px-3 py-2">#遊び</span>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <footer class="bg-dark text-white pt-5 pb-4"
-        style="border-radius: 50px 50px 0 0; background-color: var(--brown-color) !important;">
+    <footer class="bg-brown text-white pt-5 pb-4 mt-5 rounded-top-5">
         <div class="container text-center text-md-start">
             <div class="row">
                 <div class="col-md-4 mb-4">
@@ -498,26 +275,26 @@
                 <div class="col-md-2 mb-4">
                     <h6 class="fw-bold mb-4">サイト情報</h6>
                     <ul class="list-unstyled small opacity-75 lh-lg">
-                        <li><a href="">About</a></li>
-                        <li><a href="">利用規約</a></li>
-                        <li><a href="privacy.html">プライバシー</a></li>
+                        <li><a href="" class="text-white text-decoration-none">About</a></li>
+                        <li><a href="" class="text-white text-decoration-none">利用規約</a></li>
+                        <li><a href="privacy.html" class="text-white text-decoration-none">プライバシー</a></li>
                     </ul>
                 </div>
                 <div class="col-md-2 mb-4">
                     <h6 class="fw-bold mb-4">サポート</h6>
                     <ul class="list-unstyled small opacity-75 lh-lg">
-                        <li><a href="">ヘルプ</a></li>
-                        <li><a href="">お問い合わせ</a></li>
-                        <li><a href="">FAQ</a></li>
+                        <li><a href="" class="text-white text-decoration-none">ヘルプ</a></li>
+                        <li><a href="" class="text-white text-decoration-none">お問い合わせ</a></li>
+                        <li><a href="" class="text-white text-decoration-none">FAQ</a></li>
                     </ul>
                 </div>
                 <div class="col-md-4 mb-4 text-center text-md-end">
                     <h6 class="fw-bold mb-4">フォローする</h6>
                     <div class="d-flex justify-content-center justify-content-md-end gap-3">
-                        <a href="#" class="fs-3"><i class="bi bi-twitter"></i></a>
-                        <a href="#" class="fs-3"><i class="bi bi-instagram"></i></a>
-                        <a href="#" class="fs-3"><i class="bi bi-youtube"></i></a>
-                        <a href="#" class="fs-3"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="fs-3 text-white text-decoration-none"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="fs-3 text-white text-decoration-none"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="fs-3 text-white text-decoration-none"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="fs-3 text-white text-decoration-none"><i class="bi bi-facebook"></i></a>
                     </div>
                 </div>
             </div>
@@ -530,17 +307,25 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+        // 参考になったボタンの機能
         document.querySelectorAll('.helpful-btn').forEach(button => {
             button.addEventListener('click', function () {
                 if (this.innerHTML.includes('参考になった')) {
                     this.innerHTML = '<i class="bi bi-hand-thumbs-up-fill"></i> 参考になりました';
-                    this.style.background = 'var(--primary-color)';
-                    this.style.color = 'white';
+                    this.classList.remove('btn-outline-success');
+                    this.classList.add('btn-success', 'text-white');
                 } else {
                     this.innerHTML = '<i class="bi bi-hand-thumbs-up"></i> 参考になった';
-                    this.style.background = 'transparent';
-                    this.style.color = 'var(--primary-color)';
+                    this.classList.remove('btn-success', 'text-white');
+                    this.classList.add('btn-outline-success');
                 }
+            });
+        });
+
+        // カテゴリタブのスタイル調整
+        document.querySelectorAll('.category-tabs .nav-link').forEach(link => {
+            link.addEventListener('shown.bs.tab', function() {
+                this.classList.add('active');
             });
         });
     </script>
